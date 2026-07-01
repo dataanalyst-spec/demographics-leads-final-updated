@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Intelligence CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- Surfaces ---- */
+  --page:#f6f7fb;
+  --surface:#ffffff;
+  --surface-tint:#fafbfc;
+  --sidebar:#161a2e;
+  --sidebar-hover:#21263f;
+  --sidebar-active:#2a3052;
+  --border:#e7e9ef;
+  --border-strong:#d8dbe3;
+
+  /* ---- Text ---- */
+  --ink:#161a2e;
+  --ink-soft:#4b5169;
+  --ink-muted:#8a8fa3;
+  --ink-faint:#b4b8c6;
+  --on-dark:#e8eaf3;
+  --on-dark-muted:#8d92ab;
+
+  /* ---- Brand / accent ---- */
+  --accent:#4f46e5;
+  --accent-soft:#eef0fd;
+  --accent-hover:#4338ca;
+
+  /* ---- Semantic priority colors ---- */
+  --red:#dc2626;
+  --red-soft:#fef0ef;
+  --orange:#ea580c;
+  --orange-soft:#fef3ec;
+  --blue:#2563eb;
+  --blue-soft:#eef3fe;
+  --slate:#64748b;
+  --slate-soft:#f1f3f6;
+  --amber:#ca8a04;
+  --amber-soft:#fdf8e9;
+  --green:#16a34a;
+  --green-soft:#eefcf2;
+
+  /* ---- Stage badge colors (light surfaces) ---- */
+  --stage-hot-bg:#e7f8ee; --stage-hot-text:#15803d;
+  --stage-payment-bg:#e6f0ff; --stage-payment-text:#1d4ed8;
+  --stage-warm-bg:#fff1e6; --stage-warm-text:#c2410c;
+  --stage-prospect-bg:#f3ebfd; --stage-prospect-text:#7e22ce;
+  --stage-notresp-bg:#f1f2f5; --stage-notresp-text:#52576b;
+  --stage-cold-bg:#e6fafd; --stage-cold-text:#0e7490;
+  --stage-lost-bg:#fdeded; --stage-lost-text:#b91c1c;
+  --stage-untouched-bg:#f1f2f5; --stage-untouched-text:#6b7184;
+  --stage-support-bg:#f1e9fd; --stage-support-text:#7c3aed;
+  --stage-nonmit-bg:#e7f4fe; --stage-nonmit-text:#0369a1;
+
+  /* ---- Enroll / International ---- */
+  --enroll-yes-bg:#e6fdf0; --enroll-yes-text:#15803d;
+  --enroll-na-bg:#f1f2f5; --enroll-na-text:#52576b;
+  --intl-bg:#e6f0ff; --intl-text:#1d4ed8;
+
+  /* ---- Type scale ---- */
+  --fs-2xs:11px;
+  --fs-xs:12px;
+  --fs-sm:13px;
+  --fs-base:14.5px;
+  --fs-md:16px;
+  --fs-lg:19px;
+  --fs-xl:24px;
+  --fs-2xl:32px;
+
+  /* ---- Radius / shadow ---- */
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:16px;
+  --r-pill:999px;
+  --shadow-sm:0 1px 2px rgba(20,22,40,0.04), 0 1px 1px rgba(20,22,40,0.03);
+  --shadow-md:0 4px 16px rgba(20,22,40,0.06), 0 1px 3px rgba(20,22,40,0.04);
+  --shadow-lg:0 12px 32px rgba(20,22,40,0.10), 0 2px 8px rgba(20,22,40,0.04);
+
+  --sidebar-w:236px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{overflow-x:hidden;}
+
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--page);
+  color:var(--ink);
+  font-size:var(--fs-base);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select{font-family:inherit;}
+::selection{background:var(--accent-soft);}
+
+/* ============================================================
+   APP SHELL
+============================================================ */
+.app-shell{
+  display:flex;
+  min-height:100vh;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:var(--sidebar);
+  color:var(--on-dark);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;left:0;bottom:0;
+  z-index:40;
+}
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:22px 22px 18px;
+}
+.sidebar-brand-mark{
+  width:34px;height:34px;
+  border-radius:9px;
+  background:linear-gradient(135deg,#6366f1,#4338ca);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;
+  flex-shrink:0;
+  box-shadow:0 4px 10px rgba(79,70,229,0.4);
+}
+.sidebar-brand-text strong{
+  display:block;
+  font-size:14.5px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:-0.01em;
+}
+.sidebar-brand-text span{
+  display:block;
+  font-size:10.5px;
+  color:var(--on-dark-muted);
+  font-weight:500;
+  letter-spacing:0.03em;
+  margin-top:1px;
+}
+
+.sidebar-section-label{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.09em;
+  color:#5d6485;
+  padding:18px 22px 8px;
+  text-transform:uppercase;
+}
+.sidebar-nav{padding:0 12px;}
+.sidebar-nav-item{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:9px 12px;
+  border-radius:9px;
+  font-size:13.5px;
+  font-weight:500;
+  color:var(--on-dark-muted);
+  margin-bottom:2px;
+  transition:0.15s ease;
+  cursor:pointer;
+}
+.sidebar-nav-item svg{flex-shrink:0;opacity:0.85;}
+.sidebar-nav-item:hover{background:var(--sidebar-hover);color:var(--on-dark);}
+.sidebar-nav-item.active{
+  background:var(--sidebar-active);
+  color:#fff;
+  font-weight:600;
+}
+.sidebar-nav-item.active svg{opacity:1;color:#a5b4fc;}
+.sidebar-nav-badge{
+  margin-left:auto;
+  font-size:10.5px;
+  font-weight:700;
+  background:rgba(255,255,255,0.1);
+  padding:2px 7px;
+  border-radius:999px;
+  color:#c7cbe0;
+}
+
+.sidebar-footer{
+  margin-top:auto;
+  padding:16px;
+}
+.sync-card{
+  background:rgba(255,255,255,0.045);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--r-md);
+  padding:13px 14px;
+}
+.sync-card-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:11.5px;
+  color:var(--on-dark-muted);
+  font-weight:500;
+}
+.sync-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--ink-faint);
+  flex-shrink:0;
+  position:relative;
+}
+.sync-dot.live{background:#34d399;}
+.sync-dot.live::after{
+  content:'';
+  position:absolute;inset:-3px;
+  border-radius:50%;
+  border:1.5px solid #34d399;
+  animation:pulse-ring 2s ease-out infinite;
+}
+.sync-dot.error{background:#f87171;}
+@keyframes pulse-ring{
+  0%{transform:scale(0.8);opacity:0.8;}
+  100%{transform:scale(2.1);opacity:0;}
+}
+.sync-card-time{
+  font-size:12.5px;
+  color:#dfe1ee;
+  font-weight:600;
+  margin-top:5px;
+}
+.sync-refresh-btn{
+  width:100%;
+  margin-top:10px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  color:#dfe1ee;
+  padding:7px 0;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:0.15s ease;
+}
+.sync-refresh-btn:hover{background:rgba(255,255,255,0.12);}
+.sync-refresh-btn svg.spin{animation:spin 0.8s linear infinite;}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* ---------- MAIN ---------- */
+.main{
+  flex:1;
+  margin-left:var(--sidebar-w);
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:14px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.topbar-title h1{
+  font-size:var(--fs-lg);
+  font-weight:700;
+  letter-spacing:-0.01em;
+}
+.topbar-title p{
+  font-size:var(--fs-xs);
+  color:var(--ink-muted);
+  margin-top:2px;
+  font-weight:500;
+}
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.menu-toggle{
+  display:none;
+  width:36px;height:36px;
+  border-radius:8px;
+  align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  background:var(--surface);
+  flex-shrink:0;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 15px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:600;
+  transition:0.15s ease;
+  white-space:nowrap;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink-soft);
+}
+.btn:hover{border-color:var(--border-strong);background:var(--surface-tint);color:var(--ink);}
+.btn-primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(79,70,229,0.25);
+}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff;}
+.btn-hot{
+  background:#fff;
+  border-color:var(--red);
+  color:var(--red);
+}
+.btn-hot:hover{background:var(--red-soft);color:var(--red);border-color:var(--red);}
+.btn-hot.is-active{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  box-shadow:0 2px 10px rgba(220,38,38,0.32);
+}
+#fileInput{display:none;}
+
+/* ============================================================
+   CONTENT
+============================================================ */
+.content{
+  padding:24px 28px 60px;
+  max-width:1640px;
+  width:100%;
+  margin:0 auto;
+}
+
+/* ---------- STATUS BANNERS ---------- */
+.status-banner{
+  display:none;
+  align-items:center;
+  gap:14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  padding:18px 22px;
+  margin-bottom:20px;
+  font-size:var(--fs-sm);
+  box-shadow:var(--shadow-sm);
+}
+.status-banner.show{display:flex;}
+.status-banner.error{border-color:#fecaca;background:#fef9f9;}
+.status-banner.success-flash{border-color:#bbf7d0;background:#f3fdf6;}
+.spinner{
+  width:18px;height:18px;
+  border:2px solid var(--border);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin 0.7s linear infinite;
+  flex-shrink:0;
+}
+.status-banner-text strong{display:block;font-weight:600;color:var(--ink);}
+.status-banner-text span{display:block;color:var(--ink-muted);font-size:var(--fs-xs);margin-top:2px;}
+.retry-btn{
+  background:var(--red);
+  color:#fff;
+  padding:7px 16px;
+  border-radius:8px;
+  font-size:var(--fs-xs);
+  font-weight:600;
+  margin-left:auto;
+  flex-shrink:0;
+}
+
+/* ---------- SECTION CARD ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:20px 22px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow-sm);
+}
+.card-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.card-title{
+  font-size:var(--fs-xs);
+  font-weight:700;
+  color:var(--ink-soft);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.card-title svg{opacity:0.7;}
+.card-meta{
+  font-size:var(--fs-xs);
+  color:var(--ink-muted);
+  font-weight:500;
+}
+
+/* ---------- PILLS ---------- */
+.pill-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  align-items:center;
+}
+.pill{
+  background:var(--surface-tint);
+  color:var(--ink-soft);
+  padding:7px 14px;
+  border-radius:var(--r-pill);
+  font-size:var(--fs-sm);
+  font-weight:500;
+  transition:0.15s ease;
+  white-space:nowrap;
+  border:1px solid var(--border);
+}
+.pill:hover{border-color:var(--border-strong);color:var(--ink);background:#fff;}
+.pill.active{
+  background:var(--ink);
+  color:#fff;
+  border-color:var(--ink);
+  font-weight:600;
+}
+.pill-count{opacity:0.65;font-weight:400;margin-left:3px;}
+.pill.active .pill-count{opacity:0.7;}
+
+.panel-footer-row{
+  display:flex;justify-content:flex-end;margin-top:12px;
+}
+.panel-footer-count{
+  font-size:var(--fs-xs);
+  color:var(--ink-muted);
+  font-weight:500;
+}
+
+/* ---------- DATE / MONTH BAR ---------- */
+.date-bar-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:10px;
+}
+.date-bar-row:last-child{margin-bottom:0;}
+.date-custom{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:var(--fs-2xs);
+  color:var(--ink-muted);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+.date-custom input[type="date"]{
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--ink);
+  padding:6px 10px;
+  border-radius:7px;
+  font-size:var(--fs-xs);
+  font-weight:500;
+}
+.clear-btn{
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--ink-muted);
+  padding:6px 13px;
+  border-radius:7px;
+  font-size:var(--fs-xs);
+  font-weight:600;
+  transition:0.15s ease;
+}
+.clear-btn:hover{color:var(--red);border-color:#fecaca;background:var(--red-soft);}
+.month-label{font-size:var(--fs-2xs);color:var(--ink-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-right:2px;}
+
+/* ---------- LOCATION GRID ---------- */
+.loc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:14px;
+}
+.loc-card{
+  background:var(--surface-tint);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  padding:15px;
+}
+.loc-card-title{
+  font-size:var(--fs-xs);
+  font-weight:700;
+  color:var(--ink-soft);
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.loc-option{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 11px;
+  border-radius:9px;
+  cursor:pointer;
+  transition:0.15s ease;
+  border-left:3px solid transparent;
+  margin-bottom:4px;
+  background:#fff;
+  border:1px solid transparent;
+}
+.loc-option:hover{border-color:var(--border);}
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  border:2px solid var(--ink-faint);
+  flex-shrink:0;
+  transition:0.15s ease;
+}
+.dot.filled{background:currentColor;border-color:currentColor;}
+.loc-option-text{flex:1;min-width:0;}
+.loc-option-label{font-size:var(--fs-sm);font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink);}
+.loc-option-stats{font-size:var(--fs-2xs);color:var(--ink-muted);margin-top:2px;font-weight:500;}
+.loc-option-stats b{color:var(--ink);font-weight:700;}
+.loc-option.c-red{color:var(--red)}
+.loc-option.c-red.selected{border-left-color:var(--red);background:var(--red-soft);border-color:#fecaca;}
+.loc-option.c-orange{color:var(--orange)}
+.loc-option.c-orange.selected{border-left-color:var(--orange);background:var(--orange-soft);border-color:#fed7aa;}
+.loc-option.c-blue{color:var(--blue)}
+.loc-option.c-blue.selected{border-left-color:var(--blue);background:var(--blue-soft);border-color:#bfdbfe;}
+.loc-option.c-slate{color:var(--slate)}
+.loc-option.c-slate.selected{border-left-color:var(--slate);background:var(--slate-soft);border-color:var(--border-strong);}
+.loc-option.c-amber{color:var(--amber)}
+.loc-option.c-amber.selected{border-left-color:var(--amber);background:var(--amber-soft);border-color:#fde68a;}
+.loc-card-note{
+  font-size:var(--fs-2xs);
+  color:var(--ink-faint);
+  margin-top:8px;
+  line-height:1.5;
+  font-weight:500;
+}
+.loc-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  font-size:var(--fs-2xs);
+  color:var(--ink-muted);
+  font-weight:600;
+}
+.loc-legend span{display:flex;align-items:center;gap:5px;}
+.legend-dot{width:7px;height:7px;border-radius:50%;}
+
+/* ---------- KPI STRIP ---------- */
+.kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+.kpi-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:17px 18px;
+  cursor:pointer;
+  transition:0.15s ease;
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  overflow:hidden;
+}
+.kpi-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--ink-faint);
+}
+.kpi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+.kpi-card.active{box-shadow:0 0 0 2px var(--accent), var(--shadow-md);}
+.kpi-card.k-total::before{background:var(--ink);}
+.kpi-card.k-red::before{background:var(--red);}
+.kpi-card.k-orange::before{background:var(--orange);}
+.kpi-card.k-amber::before{background:var(--amber);}
+.kpi-card.k-slate::before{background:var(--slate);}
+.kpi-icon{
+  width:30px;height:30px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;
+  font-size:14px;
+}
+.kpi-card.k-total .kpi-icon{background:#f1f2f7;color:var(--ink);}
+.kpi-card.k-red .kpi-icon{background:var(--red-soft);color:var(--red);}
+.kpi-card.k-orange .kpi-icon{background:var(--orange-soft);color:var(--orange);}
+.kpi-card.k-amber .kpi-icon{background:var(--amber-soft);color:var(--amber);}
+.kpi-card.k-slate .kpi-icon{background:var(--slate-soft);color:var(--slate);}
+.kpi-label{font-size:var(--fs-2xs);color:var(--ink-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
+.kpi-number{font-size:var(--fs-2xl);font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1;}
+.kpi-sub{font-size:var(--fs-xs);color:var(--ink-muted);margin-top:6px;font-weight:600;}
+
+/* ---------- STAGE FILTER ---------- */
+.stage-pill{
+  background:var(--surface-tint);
+  color:var(--ink-soft);
+  padding:7px 14px;
+  border-radius:var(--r-pill);
+  font-size:var(--fs-sm);
+  font-weight:500;
+  transition:0.15s ease;
+  border:1px solid var(--border);
+  display:flex;align-items:center;gap:7px;
+}
+.stage-pill:hover{border-color:var(--border-strong);}
+.stage-pill.active{font-weight:700;}
+.stage-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* ---------- BREADCRUMB ---------- */
+.breadcrumb{
+  display:none;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-bottom:20px;
+  font-size:var(--fs-xs);
+}
+.breadcrumb.show{display:flex;}
+.breadcrumb-label{color:var(--ink-muted);font-weight:700;text-transform:uppercase;font-size:var(--fs-2xs);letter-spacing:0.05em;}
+.tag{
+  background:#fff;
+  border:1px solid var(--border-strong);
+  color:var(--ink);
+  padding:6px 11px;
+  border-radius:var(--r-pill);
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-weight:600;
+  box-shadow:var(--shadow-sm);
+}
+.tag button{color:var(--ink-muted);font-weight:700;transition:0.15s ease;font-size:13px;}
+.tag button:hover{color:var(--red);}
+.tag.reset-all{
+  background:var(--red-soft);
+  border-color:#fecaca;
+  color:var(--red);
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* ---------- TABLE ---------- */
+.table-card{padding:0;overflow:hidden;}
+.table-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:18px 22px;
+  border-bottom:1px solid var(--border);
+}
+.search-box{
+  position:relative;
+  flex:1;
+  min-width:220px;
+  max-width:440px;
+}
+.search-box input{
+  width:100%;
+  background:var(--surface-tint);
+  border:1px solid var(--border);
+  color:var(--ink);
+  padding:10px 14px 10px 36px;
+  border-radius:9px;
+  font-size:var(--fs-sm);
+  font-weight:500;
+}
+.search-box input::placeholder{color:var(--ink-faint);}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-muted);}
+.search-box input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft);}
+
+.table-wrap{
+  overflow-x:auto;
+  overflow-y:auto;
+  max-height:640px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:var(--fs-sm);
+  min-width:1080px;
+}
+thead th{
+  position:sticky;
+  top:0;
+  background:#fafbfd;
+  color:var(--ink-muted);
+  text-align:left;
+  padding:12px 16px;
+  font-size:var(--fs-2xs);
+  font-weight:700;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  white-space:nowrap;
+  user-select:none;
+  z-index:2;
+}
+thead th:hover{color:var(--ink);}
+thead th .arrow{margin-left:4px;opacity:0.6;font-size:9px;color:var(--accent);}
+tbody td{
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:220px;
+  color:var(--ink-soft);
+}
+tbody td:nth-child(2){color:var(--ink);font-weight:600;}
+tbody td.col-regdate{max-width:none;overflow:visible;}
+thead th.col-regdate{min-width:104px;}
+tbody tr{
+  border-left:3px solid transparent;
+  transition:background 0.1s ease;
+}
+tbody tr:nth-child(even){background:#fbfbfd;}
+tbody tr:hover{background:var(--accent-soft) !important;}
+tbody tr.row-red{border-left-color:var(--red);}
+tbody tr.row-orange{border-left-color:var(--orange);}
+tbody tr.row-amber{border-left-color:var(--amber);}
+tbody tr.row-slate{}
+
+.priority-badge{
+  font-size:var(--fs-2xs);
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:var(--r-pill);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  white-space:nowrap;
+}
+.priority-badge.hot{background:var(--red-soft);color:var(--red);}
+.priority-badge.warm{background:var(--orange-soft);color:var(--orange);}
+.priority-badge.local{background:var(--slate-soft);color:var(--slate);}
+.priority-badge.missing{background:var(--amber-soft);color:var(--amber);}
+
+.stage-badge{
+  font-size:var(--fs-2xs);
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:6px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+.enroll-badge{
+  font-size:var(--fs-2xs);
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:6px;
+  display:inline-block;
+  white-space:nowrap;
+}
+.enroll-badge.yes{background:var(--enroll-yes-bg);color:var(--enroll-yes-text);}
+.enroll-badge.na{background:var(--enroll-na-bg);color:var(--enroll-na-text);}
+
+.intl-badge{
+  font-size:var(--fs-2xs);
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:var(--r-pill);
+  background:var(--intl-bg);
+  color:var(--intl-text);
+  display:inline-block;
+  white-space:nowrap;
+}
+
+
+.copy-btn{
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--ink-muted);
+  padding:4px 7px;
+  border-radius:6px;
+  font-size:11px;
+  transition:0.15s ease;
+}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent);}
+.copy-btn.copied{color:var(--green);border-color:var(--green);background:var(--green-soft);}
+.email-cell{display:flex;align-items:center;gap:8px;}
+.email-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px;}
+
+.table-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:16px 22px;
+  border-top:1px solid var(--border);
+  font-size:var(--fs-xs);
+  color:var(--ink-muted);
+  font-weight:500;
+}
+.pagination{display:flex;align-items:center;gap:8px;}
+.page-btn{
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--ink);
+  padding:6px 13px;
+  border-radius:7px;
+  font-size:var(--fs-xs);
+  font-weight:600;
+  transition:0.15s ease;
+}
+.page-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-tint);}
+.page-btn:disabled{opacity:0.35;cursor:not-allowed;}
+.rows-select{
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--ink);
+  padding:6px 10px;
+  border-radius:7px;
+  font-size:var(--fs-xs);
+  font-weight:600;
+}
+
+.empty-state{
+  text-align:center;
+  padding:70px 20px;
+  color:var(--ink-muted);
+}
+.empty-state .icon{font-size:34px;margin-bottom:14px;}
+.empty-state .reset-link{
+  margin-top:16px;
+  display:inline-block;
+  background:#fff;
+  border:1px solid var(--red);
+  color:var(--red);
+  padding:9px 20px;
+  border-radius:var(--r-pill);
+  font-size:var(--fs-sm);
+  font-weight:700;
+}
+
+.mobile-detail{display:none;}
+.mobile-detail.show{display:table-row;}
+.mobile-detail td{background:var(--surface-tint);font-size:var(--fs-xs);color:var(--ink-soft);white-space:normal;}
+.mobile-detail b{color:var(--ink);}
+
+/* ---------- MOBILE BACKDROP ---------- */
+.sidebar-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(12,13,24,0.6);
+  z-index:35;
+  backdrop-filter:blur(1px);
+}
+.sidebar-backdrop.show{display:block;}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:1199px){
+  .loc-grid{grid-template-columns:1fr 1fr;}
+  .loc-grid .loc-card:nth-child(3){grid-column:1 / -1;}
+  .kpi-strip{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:900px){
+  .kpi-strip{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:860px){
+  .sidebar{transform:translateX(-100%);transition:transform 0.2s ease;}
+  .sidebar.open{transform:translateX(0);box-shadow:var(--shadow-lg);}
+  .main{margin-left:0;}
+  .menu-toggle{display:flex;}
+}
+@media (max-width:767px){
+  .content{padding:16px 14px 50px;}
+  .topbar{padding:12px 14px;flex-wrap:wrap;align-items:flex-start;}
+  .topbar-title{order:1;}
+  .topbar-actions{order:2;width:100%;justify-content:flex-start;margin-top:2px;}
+  .topbar-title h1{font-size:17px;}
+  .pill-row{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch;}
+  .panel-footer-row{justify-content:flex-start;}
+  .loc-grid{grid-template-columns:1fr;}
+  .loc-grid .loc-card:nth-child(3){grid-column:auto;}
+  .kpi-strip{grid-template-columns:1fr 1fr;}
+  .col-email{display:none;}
+  .col-substage{display:none;}
+  .col-enroll{display:none;}
+  .col-regdate{display:none;}
+  table{min-width:0;}
+  .topbar-actions .btn span.btn-label{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-mark">🎯</div>
+      <div class="sidebar-brand-text">
+        <strong>Lead Intelligence</strong>
+        <span>MIT SCHOOL OF DIST. ED.</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">Workspace</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-item active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Lead Dashboard
+      </div>
+      <div class="sidebar-nav-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Agents
+        <span class="sidebar-nav-badge" id="sidebarAgentCount">—</span>
+      </div>
+      <div class="sidebar-nav-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Locations
+      </div>
+      <div class="sidebar-nav-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.1-2.8-2.8L7 14"/></svg>
+        Analytics
+      </div>
+    </nav>
+
+    <div class="sidebar-section-label">Data Source</div>
+    <div style="padding:0 16px;">
+      <div style="font-size:11.5px;color:var(--on-dark-muted);line-height:1.6;font-weight:500;">Live-synced from Google Sheets. Updates automatically — no manual upload needed.</div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sync-card">
+        <div class="sync-card-row">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncStatusText">Connecting…</span>
+        </div>
+        <div class="sync-card-time" id="syncTime">—</div>
+        <button class="sync-refresh-btn" id="sidebarRefreshBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          Refresh now
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-toggle" id="menuToggle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1>Lead Dashboard</h1>
+          <p><b id="totalCount">0</b> leads · synced from Google Sheets</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-hot" id="hotModeBtn">🔥<span class="btn-label">&nbsp;Hot Leads Mode</span></button>
+        <button class="btn btn-primary" id="refreshBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span class="btn-label">Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="status-banner" id="loadingBanner">
+        <div class="spinner"></div>
+        <div class="status-banner-text">
+          <strong>Loading lead data…</strong>
+          <span>Fetching the latest rows from your Google Sheet.</span>
+        </div>
+      </div>
+
+      <div class="status-banner error" id="errorBanner">
+        <span style="font-size:20px;">⚠️</span>
+        <div class="status-banner-text">
+          <strong>Couldn't load data from Google Sheets</strong>
+          <span id="errorMsg">Check that the sheet is published to the web (File → Share → Publish to web → CSV) and that your network allows access to docs.google.com.</span>
+        </div>
+        <button class="retry-btn" id="retryBtn">Retry</button>
+      </div>
+
+      <div id="dashboardBody" style="display:none;">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Lead Owner
+            </div>
+          </div>
+          <div class="pill-row" id="agentPills"></div>
+          <div class="panel-footer-row">
+            <span class="panel-footer-count" id="agentFooterCount"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Date Range
+            </div>
+          </div>
+          <div class="date-bar-row">
+            <div class="pill-row" id="datePills" style="flex:1;"></div>
+            <div class="date-custom">
+              <input type="date" id="dateFrom">
+              <span>→</span>
+              <input type="date" id="dateTo">
+            </div>
+            <button class="clear-btn" id="clearDateBtn">✕ Clear</button>
+            <span class="panel-footer-count" id="dateFooterCount"></span>
+          </div>
+          <div class="date-bar-row">
+            <span class="month-label">Month</span>
+            <div class="pill-row" id="monthPills" style="flex:1;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Location Intelligence
+            </div>
+            <div class="card-meta">Prioritize leads needing accommodation outreach</div>
+          </div>
+          <div class="loc-grid">
+            <div class="loc-card">
+              <div class="loc-card-title">🏙️ Filter by City</div>
+              <div class="loc-option c-orange" data-loc="outside_pune_mh">
+                <div class="dot"></div>
+                <div class="loc-option-text">
+                  <div class="loc-option-label">Outside Pune (in MH)</div>
+                  <div class="loc-option-stats"><b id="stat-outside_pune_mh-count">0</b> leads · <span id="stat-outside_pune_mh-pct">0%</span></div>
+                </div>
+              </div>
+              <div class="loc-option c-slate" data-loc="pune">
+                <div class="dot"></div>
+                <div class="loc-option-text">
+                  <div class="loc-option-label">Pune City Only</div>
+                  <div class="loc-option-stats"><b id="stat-pune-count">0</b> leads · <span id="stat-pune-pct">0%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="loc-card">
+              <div class="loc-card-title">🗺️ Filter by State</div>
+              <div class="loc-option c-red" data-loc="outside_mh">
+                <div class="dot"></div>
+                <div class="loc-option-text">
+                  <div class="loc-option-label">Outside Maharashtra</div>
+                  <div class="loc-option-stats"><b id="stat-outside_mh-count">0</b> leads · <span id="stat-outside_mh-pct">0%</span></div>
+                </div>
+              </div>
+              <div class="loc-option c-blue" data-loc="maharashtra">
+                <div class="dot"></div>
+                <div class="loc-option-text">
+                  <div class="loc-option-label">Maharashtra Only</div>
+                  <div class="loc-option-stats"><b id="stat-maharashtra-count">0</b> leads · <span id="stat-maharashtra-pct">0%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="loc-card">
+              <div class="loc-card-title">⚠️ Undefined Location</div>
+              <div class="loc-option c-amber" data-loc="undefined">
+                <div class="dot"></div>
+                <div class="loc-option-text">
+                  <div class="loc-option-label">No State / No City</div>
+                  <div class="loc-option-stats"><b id="stat-undefined-count">0</b> leads · <span id="stat-undefined-pct">0%</span></div>
+                </div>
+              </div>
+              <div class="loc-card-note">Needs location data collected before calling. Priority: Medium.</div>
+            </div>
+          </div>
+          <div class="loc-legend">
+            <span><i class="legend-dot" style="background:var(--red)"></i>Outside MH = Hottest</span>
+            <span><i class="legend-dot" style="background:var(--orange)"></i>Outside Pune = Hot</span>
+            <span><i class="legend-dot" style="background:var(--blue)"></i>MH Only = Warm</span>
+            <span><i class="legend-dot" style="background:var(--slate)"></i>Pune = Standard</span>
+            <span><i class="legend-dot" style="background:var(--amber)"></i>Missing Data</span>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card k-total" data-kpi="all">
+            <div class="kpi-icon">📊</div>
+            <div class="kpi-label">Total</div>
+            <div class="kpi-number" id="kpi-total">0</div>
+            <div class="kpi-sub">All leads</div>
+          </div>
+          <div class="kpi-card k-red" data-kpi="outside_mh">
+            <div class="kpi-icon">🔴</div>
+            <div class="kpi-label">Outside MH</div>
+            <div class="kpi-number" id="kpi-outside_mh">0</div>
+            <div class="kpi-sub" id="kpi-outside_mh-pct">0% of total</div>
+          </div>
+          <div class="kpi-card k-orange" data-kpi="outside_pune_mh">
+            <div class="kpi-icon">🟠</div>
+            <div class="kpi-label">Outside Pune</div>
+            <div class="kpi-number" id="kpi-outside_pune_mh">0</div>
+            <div class="kpi-sub" id="kpi-outside_pune_mh-pct">0% of total</div>
+          </div>
+          <div class="kpi-card k-amber" data-kpi="undefined">
+            <div class="kpi-icon">⚠️</div>
+            <div class="kpi-label">Undefined</div>
+            <div class="kpi-number" id="kpi-undefined">0</div>
+            <div class="kpi-sub" id="kpi-undefined-pct">0% of total</div>
+          </div>
+          <div class="kpi-card k-slate" data-kpi="pune">
+            <div class="kpi-icon">📍</div>
+            <div class="kpi-label">Pune Only</div>
+            <div class="kpi-number" id="kpi-pune">0</div>
+            <div class="kpi-sub" id="kpi-pune-pct">0% of total</div>
+          </div>
+        </div>
+
+        <div class="breadcrumb" id="breadcrumb">
+          <span class="breadcrumb-label">Active Filters</span>
+          <span id="breadcrumbTags"></span>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Lead Stage
+            </div>
+          </div>
+          <div class="pill-row" id="stagePills"></div>
+        </div>
+
+        <!-- Enroll Status Filter -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><circle cx="12" cy="12" r="10"/></svg>
+              Enroll Status
+            </div>
+            <div class="card-meta">Based on Primary Registration Campaign</div>
+          </div>
+          <div class="pill-row">
+            <button class="pill active" id="enrollPillAll" data-enroll="all">All <span class="pill-count" id="enrollCountAll">(0)</span></button>
+            <button class="pill" id="enrollPillYes" data-enroll="Yes" style="border-color:#86efac;">✅ Yes <span class="pill-count" id="enrollCountYes">(0)</span></button>
+            <button class="pill" id="enrollPillNa" data-enroll="Not Defined">— Not Defined <span class="pill-count" id="enrollCountNa">(0)</span></button>
+          </div>
+        </div>
+
+        <!-- International Leads Filter -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              International Leads
+            </div>
+            <div class="card-meta">Campaign: Int_fee_paid/na/na</div>
+          </div>
+          <div class="pill-row">
+            <button class="pill active" id="intlPillAll" data-intl="all">All Leads</button>
+            <button class="pill" id="intlPillOnly" data-intl="only" style="border-color:#93c5fd;">🌐 International Only <span class="pill-count" id="intlCount">(0)</span></button>
+          </div>
+        </div>
+
+          <div class="table-toolbar">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="searchInput" placeholder="Search name, email, city, state, stage…">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr id="tableHeadRow"></tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="rowCountLabel">Showing 0–0 of 0 leads</span>
+            <div class="pagination">
+              <select class="rows-select" id="rowsPerPageSelect">
+                <option value="25">25 / page</option>
+                <option value="50" selected>50 / page</option>
+                <option value="100">100 / page</option>
+              </select>
+              <button class="page-btn" id="prevPageBtn">← Prev</button>
+              <span id="pageIndicator">Page 1</span>
+              <button class="page-btn" id="nextPageBtn">Next →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — Google Sheets live data source
+============================================================ */
+// Derived from the published "pubhtml" link the user shared.
+// Google's "Publish to web" feature serves the same publication ID
+// via ?output=csv for raw CSV — this is the supported, documented way
+// to read published-sheet data from client-side JS without an API key.
+const SHEET_PUBLISH_ID = '2PACX-1vQRj9wwRRpIZHivo_uldMl58SYmzOj_CsYawV37FlYv9Po08hvV2skMW97azDl_cfNW4JzTY5sPazpd';
+const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/e/${SHEET_PUBLISH_ID}/pub?output=csv`;
+const AUTO_REFRESH_MS = 5 * 60 * 1000; // auto-refresh every 5 minutes
+const FETCH_TIMEOUT_MS = 20000;
+
+/* ============================================================
+   STATE
+============================================================ */
+const state = {
+  allLeads: [],
+  filtered: [],
+  sortedFiltered: [],
+  selectedAgent: 'all',
+  selectedDate: 'All Time',
+  selectedMonth: 'all',
+  customDateFrom: null,
+  customDateTo: null,
+  selectedLocation: null,
+  selectedStages: [],
+  searchQuery: '',
+  sortColumn: null,
+  sortDirection: 'asc',
+  currentPage: 1,
+  rowsPerPage: 50,
+  hotMode: false,
+  lastSyncAt: null,
+  selectedEnroll: 'all',   // 'all' | 'Yes' | 'Not Defined'
+  internationalOnly: false
+};
+
+let autoRefreshTimer = null;
+
+const TABLE_COLUMNS = [
+  {key:'__idx', label:'#', sortable:false, cls:''},
+  {key:'Registered Name', label:'Name', sortable:true, cls:''},
+  {key:'Registered Email', label:'Email', sortable:true, cls:'col-email'},
+  {key:'Owner Current', label:'Lead Owner', sortable:true, cls:''},
+  {key:'Lead Stage', label:'Lead Stage', sortable:true, cls:''},
+  {key:'Lead Sub Stage', label:'Sub Stage', sortable:true, cls:'col-substage'},
+  {key:'__enroll', label:'Enroll Status', sortable:true, cls:'col-enroll'},
+  {key:'Final City', label:'Final City', sortable:true, cls:''},
+  {key:'Final State', label:'Final State', sortable:true, cls:''},
+  {key:'__regdate', label:'Reg. Date', sortable:true, cls:'col-regdate'},
+  {key:'__priority', label:'Priority', sortable:true, cls:''}
+];
+
+const STAGE_COLORS = {
+  'Hot Lead':                     {bg:'var(--stage-hot-bg)',      text:'var(--stage-hot-text)'},
+  'Payment':                      {bg:'var(--stage-payment-bg)',  text:'var(--stage-payment-text)'},
+  'Warm Lead - Decision Pending':  {bg:'var(--stage-warm-bg)',     text:'var(--stage-warm-text)'},
+  'Prospect':                     {bg:'var(--stage-prospect-bg)', text:'var(--stage-prospect-text)'},
+  'Not Responding':               {bg:'var(--stage-notresp-bg)',  text:'var(--stage-notresp-text)'},
+  'Cold Lead':                    {bg:'var(--stage-cold-bg)',     text:'var(--stage-cold-text)'},
+  'Lost':                         {bg:'var(--stage-lost-bg)',     text:'var(--stage-lost-text)'},
+  'Untouched':                    {bg:'var(--stage-untouched-bg)',text:'var(--stage-untouched-text)'},
+  'Support':                      {bg:'var(--stage-support-bg)',  text:'var(--stage-support-text)'},
+  'Payment - Non Mit':             {bg:'var(--stage-nonmit-bg)',   text:'var(--stage-nonmit-text)'}
+};
+
+const MONTH_ORDER = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* ============================================================
+   CSV PARSER (handles quoted fields with embedded commas/newlines)
+============================================================ */
+function parseCSV(text){
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    const next = text[i+1];
+
+    if(inQuotes){
+      if(c === '"' && next === '"'){ field += '"'; i++; }
+      else if(c === '"'){ inQuotes = false; }
+      else { field += c; }
+    } else {
+      if(c === '"'){ inQuotes = true; }
+      else if(c === ','){ row.push(field); field=''; }
+      else if(c === '\r'){ /* skip, handled by \n */ }
+      else if(c === '\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+      else { field += c; }
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+
+  const cleaned = rows.filter(r => r.some(v => v && v.trim() !== ''));
+  if(cleaned.length === 0) return [];
+
+  const headers = cleaned[0].map(h => h.trim());
+  const out = [];
+  for(let i=1;i<cleaned.length;i++){
+    const r = cleaned[i];
+    const obj = {};
+    headers.forEach((h, idx) => {
+      obj[h] = (r[idx] !== undefined ? r[idx] : '').trim();
+    });
+    out.push(obj);
+  }
+  return out;
+}
+
+/* ============================================================
+   DATE PARSING — "17/06/2026, 09:30:34 Am" or "3/06/2026, 7:19:33 PM"
+============================================================ */
+function parseRegDate(str){
+  if(!str || str === 'Na' || str.trim() === '') return null;
+  const commaIdx = str.indexOf(',');
+  const datePart = (commaIdx >= 0 ? str.slice(0, commaIdx) : str).trim();
+  const m = datePart.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!m) return null;
+  const day = +m[1], month = +m[2], year = +m[3];
+  if(month < 1 || month > 12 || day < 1 || day > 31) return null;
+  return new Date(year, month - 1, day);
+}
+
+function formatDateDisplay(d){
+  if(!d) return '—';
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function dateOnly(d){
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+/* ============================================================
+   LOCATION CLASSIFICATION
+============================================================ */
+function classifyLocation(lead){
+  const fs = (lead['Final State'] || '').trim().toLowerCase();
+  const fc = (lead['Final City'] || '').trim().toLowerCase();
+  const isNoState = fs === '' || fs === 'no state';
+  const isNoCity = fc === '' || fc === 'no city';
+
+  if(isNoState || isNoCity) return 'undefined';
+  if(fs !== 'maharashtra') return 'outside_mh';
+  if(fc !== 'pune') return 'outside_pune_mh';
+  return 'pune';
+}
+
+const PRIORITY_META = {
+  outside_mh:      {label:'HOT',     emoji:'🔴', cls:'hot',     row:'row-red'},
+  outside_pune_mh: {label:'WARM',    emoji:'🟠', cls:'warm',    row:'row-orange'},
+  pune:            {label:'LOCAL',   emoji:'📍', cls:'local',   row:'row-slate'},
+  undefined:       {label:'MISSING', emoji:'⚠️', cls:'missing', row:'row-amber'}
+};
+
+/* ============================================================
+   GOOGLE SHEETS LIVE FETCH
+============================================================ */
+function setSyncStatus(mode, label, sublabel){
+  const dot = document.getElementById('syncDot');
+  const text = document.getElementById('syncStatusText');
+  const time = document.getElementById('syncTime');
+  dot.classList.remove('live', 'error');
+  if(mode === 'live') dot.classList.add('live');
+  if(mode === 'error') dot.classList.add('error');
+  text.textContent = label;
+  if(sublabel !== undefined) time.textContent = sublabel;
+}
+
+function fetchWithTimeout(url, ms){
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  return fetch(url, {cache:'no-store', signal: controller.signal})
+    .finally(() => clearTimeout(timer));
+}
+
+async function fetchFromGoogleSheet(isManualRetry){
+  showLoading(isManualRetry);
+  setSyncStatus('connecting', 'Connecting…');
+  try{
+    // Cache-bust so the published CSV isn't served stale by intermediate caches.
+    const bustedUrl = SHEET_CSV_URL + (SHEET_CSV_URL.includes('?') ? '&' : '?') + '_=' + Date.now();
+    const resp = await fetchWithTimeout(bustedUrl, FETCH_TIMEOUT_MS);
+    if(!resp.ok){
+      throw new Error(`Google Sheets responded with HTTP ${resp.status}. The sheet may not be published, or the link may have changed.`);
+    }
+    const text = await resp.text();
+    if(!text || text.trim().length === 0){
+      throw new Error('The published sheet returned no data.');
+    }
+    // A mis-published or revoked link sometimes resolves to an HTML error page
+    // instead of CSV — guard against silently parsing garbage as leads.
+    const looksLikeHtml = /^\s*<(!doctype|html)/i.test(text);
+    if(looksLikeHtml){
+      throw new Error('Received an HTML page instead of CSV. Confirm the sheet is published via File → Share → Publish to web → CSV.');
+    }
+    loadFromText(text);
+    state.lastSyncAt = new Date();
+    setSyncStatus('live', 'Live', formatSyncTime(state.lastSyncAt));
+    scheduleAutoRefresh();
+  }catch(err){
+    console.error(err);
+    const isAbort = err && err.name === 'AbortError';
+    showError(isAbort ? 'The request to Google Sheets timed out. Check your connection and try again.' : err.message);
+    setSyncStatus('error', 'Connection error', state.lastSyncAt ? `Last synced ${formatSyncTime(state.lastSyncAt)}` : '—');
+  }
+}
+
+function formatSyncTime(d){
+  return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + ' · ' + d.toLocaleDateString([], {day:'2-digit', month:'short'});
+}
+
+function scheduleAutoRefresh(){
+  if(autoRefreshTimer) clearTimeout(autoRefreshTimer);
+  autoRefreshTimer = setTimeout(() => fetchFromGoogleSheet(false), AUTO_REFRESH_MS);
+}
+
+/* ============================================================
+   LOAD DATA (parses + classifies, then rebuilds UI)
+============================================================ */
+function loadFromText(text){
+  const rows = parseCSV(text);
+  if(rows.length === 0) throw new Error('No data rows found in the published sheet.');
+
+  rows.forEach(r => {
+    r.__locClass = classifyLocation(r);
+    r.__regDateObj = parseRegDate(r['User Registration Date']);
+    const owner = (r['Owner Current'] || '').trim();
+    r.__ownerClean = owner === '' ? 'Unassigned' : owner;
+    const stage = (r['Lead Stage'] || '').trim();
+    r.__stageClean = stage === '' ? 'Unknown' : stage;
+    const month = (r['Month'] || '').trim();
+    r.__monthClean = (month === '' || month === '#NUM!') ? 'Unknown' : month;
+    // Enroll status classification
+    const prc = (r['Primary Registration Campaign'] || '').trim().toLowerCase();
+    const ENROLL_YES_CAMPAIGNS = ['enrolleddata/na/na','int_fee_paid/na/na','aaalay offline/na/na','mitwpu enrolled/na/na','mitwpu enrolled data/na/na'];
+    r.__enrollStatus = ENROLL_YES_CAMPAIGNS.includes(prc) ? 'Yes' : 'Not Defined';
+    // International lead classification
+    r.__isInternational = prc === 'int_fee_paid/na/na';
+  });
+
+  state.allLeads = rows;
+  document.getElementById('sidebarAgentCount').textContent =
+    new Set(rows.map(r => r.__ownerClean)).size;
+
+  buildAgentPills();
+  buildMonthPills();
+  buildStagePills();
+  buildTableHead();
+  showDashboard();
+  applyFilters();
+}
+
+function showLoading(isManualRetry){
+  document.getElementById('loadingBanner').classList.add('show');
+  document.getElementById('errorBanner').classList.remove('show');
+  if(!isManualRetry) document.getElementById('dashboardBody').style.display = 'none';
+}
+function showError(msg){
+  document.getElementById('loadingBanner').classList.remove('show');
+  document.getElementById('errorBanner').classList.add('show');
+  document.getElementById('errorMsg').textContent = msg || 'Check that the sheet is published to the web and reachable.';
+  if(state.allLeads.length === 0) document.getElementById('dashboardBody').style.display = 'none';
+}
+function showDashboard(){
+  document.getElementById('loadingBanner').classList.remove('show');
+  document.getElementById('errorBanner').classList.remove('show');
+  document.getElementById('dashboardBody').style.display = 'block';
+}
+
+/* ============================================================
+   AGENT PILLS
+============================================================ */
+function buildAgentPills(){
+  const counts = {};
+  state.allLeads.forEach(l => {
+    counts[l.__ownerClean] = (counts[l.__ownerClean] || 0) + 1;
+  });
+  const entries = Object.entries(counts).sort((a,b) => b[1]-a[1]);
+
+  const container = document.getElementById('agentPills');
+  container.innerHTML = '';
+
+  const allPill = document.createElement('button');
+  allPill.className = 'pill active';
+  allPill.dataset.agent = 'all';
+  allPill.innerHTML = `All Agents <span class="pill-count">(${state.allLeads.length.toLocaleString()})</span>`;
+  allPill.addEventListener('click', () => selectAgent('all'));
+  container.appendChild(allPill);
+
+  entries.forEach(([name, count]) => {
+    const p = document.createElement('button');
+    p.className = 'pill';
+    p.dataset.agent = name;
+    p.innerHTML = `${escapeHtml(name)} <span class="pill-count">(${count.toLocaleString()})</span>`;
+    p.addEventListener('click', () => selectAgent(name));
+    container.appendChild(p);
+  });
+
+  document.getElementById('agentFooterCount').textContent =
+    `Showing all ${state.allLeads.length.toLocaleString()} leads · ${entries.length} agents`;
+}
+
+function selectAgent(name){
+  state.selectedAgent = name;
+  state.currentPage = 1;
+  document.querySelectorAll('#agentPills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.agent === name);
+  });
+  applyFilters();
+}
+
+/* ============================================================
+   DATE PILLS
+============================================================ */
+const DATE_OPTIONS = ['All Time','Today','Yesterday','Last 7 Days','Last 14 Days','Last 30 Days','This Month','Last Month'];
+
+function buildDatePills(){
+  const container = document.getElementById('datePills');
+  container.innerHTML = '';
+  DATE_OPTIONS.forEach(label => {
+    const p = document.createElement('button');
+    p.className = 'pill' + (label === 'All Time' ? ' active' : '');
+    p.dataset.date = label;
+    p.textContent = label === 'All Time' ? 'All Time ✓' : label;
+    p.addEventListener('click', () => selectDate(label));
+    container.appendChild(p);
+  });
+}
+
+function selectDate(label){
+  state.selectedDate = label;
+  state.customDateFrom = null;
+  state.customDateTo = null;
+  document.getElementById('dateFrom').value = '';
+  document.getElementById('dateTo').value = '';
+  state.currentPage = 1;
+  document.querySelectorAll('#datePills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.date === label);
+    p.textContent = (p.dataset.date === label && label === 'All Time') ? 'All Time ✓' : p.dataset.date;
+  });
+  applyFilters();
+}
+
+function matchesDate(lead){
+  if(state.customDateFrom || state.customDateTo){
+    const d = lead.__regDateObj;
+    if(!d) return false;
+    if(state.customDateFrom && dateOnly(d) < dateOnly(state.customDateFrom)) return false;
+    if(state.customDateTo && dateOnly(d) > dateOnly(state.customDateTo)) return false;
+    return true;
+  }
+
+  if(state.selectedDate === 'All Time') return true;
+  const d = lead.__regDateObj;
+  if(!d) return false;
+
+  const allDates = state.allLeads.map(l => l.__regDateObj).filter(Boolean);
+  const maxDate = allDates.length ? new Date(Math.max(...allDates)) : new Date();
+  const today = dateOnly(maxDate);
+  const ld = dateOnly(d);
+
+  switch(state.selectedDate){
+    case 'Today':
+      return ld.getTime() === today.getTime();
+    case 'Yesterday':{
+      const y = new Date(today); y.setDate(y.getDate()-1);
+      return ld.getTime() === y.getTime();
+    }
+    case 'Last 7 Days':{
+      const from = new Date(today); from.setDate(from.getDate()-7);
+      return ld >= from && ld <= today;
+    }
+    case 'Last 14 Days':{
+      const from = new Date(today); from.setDate(from.getDate()-14);
+      return ld >= from && ld <= today;
+    }
+    case 'Last 30 Days':{
+      const from = new Date(today); from.setDate(from.getDate()-30);
+      return ld >= from && ld <= today;
+    }
+    case 'This Month':
+      return ld.getFullYear() === today.getFullYear() && ld.getMonth() === today.getMonth();
+    case 'Last Month':{
+      const lm = new Date(today.getFullYear(), today.getMonth()-1, 1);
+      return ld.getFullYear() === lm.getFullYear() && ld.getMonth() === lm.getMonth();
+    }
+    default: return true;
+  }
+}
+
+document.getElementById('dateFrom').addEventListener('change', e => {
+  state.customDateFrom = e.target.value ? new Date(e.target.value + 'T00:00:00') : null;
+  state.currentPage = 1;
+  document.querySelectorAll('#datePills .pill').forEach(p => p.classList.remove('active'));
+  applyFilters();
+});
+document.getElementById('dateTo').addEventListener('change', e => {
+  state.customDateTo = e.target.value ? new Date(e.target.value + 'T00:00:00') : null;
+  state.currentPage = 1;
+  document.querySelectorAll('#datePills .pill').forEach(p => p.classList.remove('active'));
+  applyFilters();
+});
+document.getElementById('clearDateBtn').addEventListener('click', () => {
+  selectDate('All Time');
+});
+
+/* ============================================================
+   MONTH PILLS
+============================================================ */
+function buildMonthPills(){
+  const counts = {};
+  state.allLeads.forEach(l => {
+    counts[l.__monthClean] = (counts[l.__monthClean] || 0) + 1;
+  });
+  const entries = Object.entries(counts).sort((a,b) => {
+    const ia = MONTH_ORDER.indexOf(a[0]);
+    const ib = MONTH_ORDER.indexOf(b[0]);
+    if(ia === -1 && ib === -1) return 0;
+    if(ia === -1) return 1;
+    if(ib === -1) return -1;
+    return ib - ia;
+  });
+
+  const container = document.getElementById('monthPills');
+  container.innerHTML = '';
+
+  const allPill = document.createElement('button');
+  allPill.className = 'pill active';
+  allPill.dataset.month = 'all';
+  allPill.textContent = 'All';
+  allPill.addEventListener('click', () => selectMonth('all'));
+  container.appendChild(allPill);
+
+  entries.forEach(([name, count]) => {
+    const p = document.createElement('button');
+    p.className = 'pill';
+    p.dataset.month = name;
+    p.innerHTML = `${escapeHtml(name)} <span class="pill-count">(${count.toLocaleString()})</span>`;
+    p.addEventListener('click', () => selectMonth(name));
+    container.appendChild(p);
+  });
+}
+
+function selectMonth(name){
+  state.selectedMonth = name;
+  state.currentPage = 1;
+  document.querySelectorAll('#monthPills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.month === name);
+  });
+  applyFilters();
+}
+
+function matchesMonth(lead){
+  if(state.selectedMonth === 'all') return true;
+  return lead.__monthClean === state.selectedMonth;
+}
+
+/* ============================================================
+   LOCATION FILTER
+============================================================ */
+document.querySelectorAll('.loc-option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const loc = opt.dataset.loc;
+    state.hotMode = false;
+    document.getElementById('hotModeBtn').classList.remove('is-active');
+    state.selectedLocation = (state.selectedLocation === loc) ? null : loc;
+    state.currentPage = 1;
+    applyFilters();
+  });
+});
+
+function matchesLocation(lead){
+  if(state.hotMode){
+    return lead.__locClass === 'outside_mh' || lead.__locClass === 'outside_pune_mh';
+  }
+  if(!state.selectedLocation) return true;
+  return lead.__locClass === state.selectedLocation;
+}
+
+/* ============================================================
+   HOT MODE
+============================================================ */
+document.getElementById('hotModeBtn').addEventListener('click', () => {
+  state.hotMode = !state.hotMode;
+  if(state.hotMode) state.selectedLocation = null;
+  state.currentPage = 1;
+  document.getElementById('hotModeBtn').classList.toggle('is-active', state.hotMode);
+  applyFilters();
+});
+
+/* ============================================================
+   KPI CLICK
+============================================================ */
+document.querySelectorAll('.kpi-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const kpi = card.dataset.kpi;
+    state.hotMode = false;
+    document.getElementById('hotModeBtn').classList.remove('is-active');
+    state.selectedLocation = (kpi === 'all') ? null : ((state.selectedLocation === kpi) ? null : kpi);
+    state.currentPage = 1;
+    applyFilters();
+  });
+});
+
+/* ============================================================
+   STAGE PILLS (multi-select)
+============================================================ */
+function buildStagePills(){
+  const counts = {};
+  state.allLeads.forEach(l => {
+    counts[l.__stageClean] = (counts[l.__stageClean] || 0) + 1;
+  });
+  const entries = Object.entries(counts).sort((a,b) => b[1]-a[1]);
+
+  const container = document.getElementById('stagePills');
+  container.innerHTML = '';
+
+  const allPill = document.createElement('button');
+  allPill.className = 'stage-pill active';
+  allPill.dataset.stage = '__all__';
+  allPill.style.background = 'var(--ink)';
+  allPill.style.color = '#fff';
+  allPill.style.borderColor = 'var(--ink)';
+  allPill.textContent = 'All';
+  allPill.addEventListener('click', () => {
+    state.selectedStages = [];
+    state.currentPage = 1;
+    renderStagePills();
+    applyFilters();
+  });
+  container.appendChild(allPill);
+
+  entries.forEach(([stage, count]) => {
+    const meta = STAGE_COLORS[stage] || {bg:'var(--stage-untouched-bg)', text:'var(--stage-untouched-text)'};
+    const p = document.createElement('button');
+    p.className = 'stage-pill';
+    p.dataset.stage = stage;
+    p.innerHTML = `<span class="stage-dot" style="background:${meta.text}"></span>${escapeHtml(stage)} <span class="pill-count">(${count.toLocaleString()})</span>`;
+    p.addEventListener('click', () => toggleStage(stage));
+    container.appendChild(p);
+  });
+}
+
+function toggleStage(stage){
+  const idx = state.selectedStages.indexOf(stage);
+  if(idx >= 0) state.selectedStages.splice(idx, 1);
+  else state.selectedStages.push(stage);
+  state.currentPage = 1;
+  renderStagePills();
+  applyFilters();
+}
+
+function renderStagePills(){
+  const noneSelected = state.selectedStages.length === 0;
+  document.querySelectorAll('#stagePills .stage-pill').forEach(p => {
+    if(p.dataset.stage === '__all__'){
+      p.classList.toggle('active', noneSelected);
+      p.style.background = noneSelected ? 'var(--ink)' : 'var(--surface-tint)';
+      p.style.color = noneSelected ? '#fff' : 'var(--ink-soft)';
+      p.style.borderColor = noneSelected ? 'var(--ink)' : 'var(--border)';
+    } else {
+      const active = state.selectedStages.includes(p.dataset.stage);
+      const meta = STAGE_COLORS[p.dataset.stage] || {bg:'var(--stage-untouched-bg)', text:'var(--stage-untouched-text)'};
+      p.classList.toggle('active', active);
+      p.style.background = active ? meta.bg : 'var(--surface-tint)';
+      p.style.color = active ? meta.text : 'var(--ink-soft)';
+      p.style.borderColor = active ? 'transparent' : 'var(--border)';
+    }
+  });
+}
+
+function matchesStage(lead){
+  if(state.selectedStages.length === 0) return true;
+  return state.selectedStages.includes(lead.__stageClean);
+}
+
+/* ============================================================
+   SEARCH
+============================================================ */
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.searchQuery = e.target.value.trim().toLowerCase();
+  state.currentPage = 1;
+  applyFilters();
+});
+
+function matchesSearch(lead){
+  if(!state.searchQuery) return true;
+  const q = state.searchQuery;
+  const fields = [
+    lead['Registered Name'], lead['Registered Email'],
+    lead['Final City'], lead['Final State'], lead['Lead Stage']
+  ];
+  return fields.some(f => (f || '').toLowerCase().includes(q));
+}
+
+function matchesEnroll(lead){
+  if(state.selectedEnroll === 'all') return true;
+  return lead.__enrollStatus === state.selectedEnroll;
+}
+
+function matchesInternational(lead){
+  if(!state.internationalOnly) return true;
+  return lead.__isInternational === true;
+}
+
+/* ============================================================
+   FILTER PIPELINE
+============================================================ */
+function applyFilters(){
+  let rows = state.allLeads;
+
+  if(state.selectedAgent !== 'all'){
+    rows = rows.filter(l => l.__ownerClean === state.selectedAgent);
+  }
+  rows = rows.filter(matchesDate);
+  rows = rows.filter(matchesMonth);
+  rows = rows.filter(matchesLocation);
+  rows = rows.filter(matchesStage);
+  rows = rows.filter(matchesSearch);
+  rows = rows.filter(matchesEnroll);
+  rows = rows.filter(matchesInternational);
+
+  state.filtered = rows;
+
+  updateAgentPillCounts();
+  updateKPIs();
+  updateLocationStats();
+  updateEnrollCounts();
+  updateBreadcrumb();
+  sortAndRender();
+  document.getElementById('totalCount').textContent = state.allLeads.length.toLocaleString();
+}
+
+function updateAgentPillCounts(){
+  let base = state.allLeads;
+  base = base.filter(matchesDate);
+  base = base.filter(matchesMonth);
+  base = base.filter(matchesLocation);
+  base = base.filter(matchesStage);
+  base = base.filter(matchesSearch);
+
+  const counts = {};
+  base.forEach(l => { counts[l.__ownerClean] = (counts[l.__ownerClean] || 0) + 1; });
+
+  document.querySelectorAll('#agentPills .pill').forEach(p => {
+    const agent = p.dataset.agent;
+    const countSpan = p.querySelector('.pill-count');
+    if(agent === 'all'){
+      countSpan.textContent = `(${base.length.toLocaleString()})`;
+    } else {
+      countSpan.textContent = `(${(counts[agent] || 0).toLocaleString()})`;
+    }
+  });
+
+  const agentCount = Object.keys(counts).length;
+  document.getElementById('agentFooterCount').textContent =
+    `Showing ${base.length.toLocaleString()} leads · ${agentCount} agents`;
+}
+
+/* ============================================================
+   KPI / STATS UPDATE
+============================================================ */
+function updateKPIs(){
+  const base = state.filtered;
+  const total = base.length;
+
+  const counts = {outside_mh:0, outside_pune_mh:0, pune:0, undefined:0};
+  base.forEach(l => counts[l.__locClass]++);
+
+  document.getElementById('kpi-total').textContent = total.toLocaleString();
+  document.getElementById('kpi-outside_mh').textContent = counts.outside_mh.toLocaleString();
+  document.getElementById('kpi-outside_pune_mh').textContent = counts.outside_pune_mh.toLocaleString();
+  document.getElementById('kpi-undefined').textContent = counts.undefined.toLocaleString();
+  document.getElementById('kpi-pune').textContent = counts.pune.toLocaleString();
+
+  const pct = (n) => total ? (Math.round((n/total)*1000)/10) + '% of total' : '0% of total';
+  document.getElementById('kpi-outside_mh-pct').textContent = pct(counts.outside_mh);
+  document.getElementById('kpi-outside_pune_mh-pct').textContent = pct(counts.outside_pune_mh);
+  document.getElementById('kpi-undefined-pct').textContent = pct(counts.undefined);
+  document.getElementById('kpi-pune-pct').textContent = pct(counts.pune);
+
+  document.querySelectorAll('.kpi-card').forEach(card => {
+    const kpi = card.dataset.kpi;
+    let isActive = false;
+    if(kpi === 'all' && !state.selectedLocation && !state.hotMode) isActive = true;
+    if(['outside_mh','outside_pune_mh','undefined','pune'].includes(kpi) && state.selectedLocation === kpi && !state.hotMode) isActive = true;
+    card.classList.toggle('active', isActive);
+  });
+}
+
+function updateLocationStats(){
+  let base = state.allLeads;
+  if(state.selectedAgent !== 'all'){
+    base = base.filter(l => l.__ownerClean === state.selectedAgent);
+  }
+  base = base.filter(matchesDate);
+  base = base.filter(matchesMonth);
+  base = base.filter(matchesStage);
+  base = base.filter(matchesSearch);
+
+  const total = base.length;
+  const counts = {outside_mh:0, outside_pune_mh:0, pune:0, undefined:0};
+  base.forEach(l => counts[l.__locClass]++);
+
+  const setStat = (key, count) => {
+    const pctStr = total ? (Math.round((count/total)*1000)/10) + '%' : '0%';
+    const cEl = document.getElementById(`stat-${key}-count`);
+    const pEl = document.getElementById(`stat-${key}-pct`);
+    if(cEl) cEl.textContent = count.toLocaleString();
+    if(pEl) pEl.textContent = pctStr;
+  };
+  setStat('outside_mh', counts.outside_mh);
+  setStat('outside_pune_mh', counts.outside_pune_mh);
+  setStat('pune', counts.pune);
+  setStat('maharashtra', counts.outside_pune_mh + counts.pune);
+  setStat('undefined', counts.undefined);
+
+  document.querySelectorAll('.loc-option').forEach(opt => {
+    const loc = opt.dataset.loc;
+    const active = !state.hotMode && state.selectedLocation === loc;
+    opt.classList.toggle('selected', active);
+    opt.querySelector('.dot').classList.toggle('filled', active);
+  });
+
+  document.getElementById('dateFooterCount').textContent = `${base.length.toLocaleString()} leads`;
+}
+
+/* ============================================================
+   BREADCRUMB
+============================================================ */
+const LOCATION_LABELS = {
+  outside_mh:'Outside Maharashtra',
+  outside_pune_mh:'Outside Pune (MH)',
+  pune:'Pune City Only',
+  undefined:'Undefined'
+};
+
+/* ============================================================
+   ENROLL & INTERNATIONAL COUNTS + EVENTS
+============================================================ */
+function updateEnrollCounts(){
+  // Count from all leads minus enroll/intl filters themselves
+  let base = state.allLeads;
+  if(state.selectedAgent !== 'all') base = base.filter(l => l.__ownerClean === state.selectedAgent);
+  base = base.filter(matchesDate);
+  base = base.filter(matchesMonth);
+  base = base.filter(matchesLocation);
+  base = base.filter(matchesStage);
+  base = base.filter(matchesSearch);
+
+  const yesCount = base.filter(l => l.__enrollStatus === 'Yes').length;
+  const naCount  = base.filter(l => l.__enrollStatus === 'Not Defined').length;
+  const intlCount = base.filter(l => l.__isInternational).length;
+
+  document.getElementById('enrollCountAll').textContent = `(${base.length.toLocaleString()})`;
+  document.getElementById('enrollCountYes').textContent = `(${yesCount.toLocaleString()})`;
+  document.getElementById('enrollCountNa').textContent  = `(${naCount.toLocaleString()})`;
+  document.getElementById('intlCount').textContent = `(${intlCount.toLocaleString()})`;
+
+  // Update enroll pill styles
+  ['all','Yes','Not Defined'].forEach(val => {
+    const id = val === 'all' ? 'enrollPillAll' : val === 'Yes' ? 'enrollPillYes' : 'enrollPillNa';
+    const el = document.getElementById(id);
+    if(!el) return;
+    const active = state.selectedEnroll === val;
+    el.classList.toggle('active', active);
+    if(active){ el.style.background='var(--ink)'; el.style.color='#fff'; el.style.borderColor='var(--ink)'; }
+    else { el.style.background=''; el.style.color=''; el.style.borderColor=''; }
+  });
+
+  // International pills
+  const intlAll = document.getElementById('intlPillAll');
+  const intlOnly = document.getElementById('intlPillOnly');
+  if(!state.internationalOnly){
+    intlAll.classList.add('active'); intlOnly.classList.remove('active');
+    intlAll.style.background='var(--ink)'; intlAll.style.color='#fff'; intlAll.style.borderColor='var(--ink)';
+    intlOnly.style.background=''; intlOnly.style.color=''; intlOnly.style.borderColor='';
+  } else {
+    intlOnly.classList.add('active'); intlAll.classList.remove('active');
+    intlOnly.style.background='#1d4ed8'; intlOnly.style.color='#fff'; intlOnly.style.borderColor='#1d4ed8';
+    intlAll.style.background=''; intlAll.style.color=''; intlAll.style.borderColor='';
+  }
+}
+
+document.getElementById('enrollPillAll').addEventListener('click', () => {
+  state.selectedEnroll = 'all'; state.currentPage = 1; applyFilters();
+});
+document.getElementById('enrollPillYes').addEventListener('click', () => {
+  state.selectedEnroll = state.selectedEnroll === 'Yes' ? 'all' : 'Yes'; state.currentPage = 1; applyFilters();
+});
+document.getElementById('enrollPillNa').addEventListener('click', () => {
+  state.selectedEnroll = state.selectedEnroll === 'Not Defined' ? 'all' : 'Not Defined'; state.currentPage = 1; applyFilters();
+});
+document.getElementById('intlPillAll').addEventListener('click', () => {
+  state.internationalOnly = false; state.currentPage = 1; applyFilters();
+});
+document.getElementById('intlPillOnly').addEventListener('click', () => {
+  state.internationalOnly = !state.internationalOnly; state.currentPage = 1; applyFilters();
+});
+
+
+function updateBreadcrumb(){
+  const tagsEl = document.getElementById('breadcrumbTags');
+  const wrap = document.getElementById('breadcrumb');
+  const tags = [];
+
+  if(state.selectedAgent !== 'all'){
+    tags.push({type:'agent', label:`Agent: ${state.selectedAgent}`});
+  }
+  if(state.hotMode){
+    tags.push({type:'location', label:'🔥 Hot Mode'});
+  } else if(state.selectedLocation){
+    tags.push({type:'location', label:`Location: ${LOCATION_LABELS[state.selectedLocation] || state.selectedLocation}`});
+  }
+  if(state.customDateFrom || state.customDateTo){
+    const f = state.customDateFrom ? formatDateDisplay(state.customDateFrom) : '…';
+    const t = state.customDateTo ? formatDateDisplay(state.customDateTo) : '…';
+    tags.push({type:'date', label:`Date: ${f} → ${t}`});
+  } else if(state.selectedDate !== 'All Time'){
+    tags.push({type:'date', label:`Date: ${state.selectedDate}`});
+  }
+  if(state.selectedMonth !== 'all'){
+    tags.push({type:'month', label:`Month: ${state.selectedMonth}`});
+  }
+  if(state.selectedStages.length > 0){
+    tags.push({type:'stage', label:`Stage: ${state.selectedStages.join(', ')}`});
+  }
+  if(state.selectedEnroll !== 'all'){
+    tags.push({type:'enroll', label:`Enroll: ${state.selectedEnroll}`});
+  }
+  if(state.internationalOnly){
+    tags.push({type:'international', label:'🌐 International Only'});
+  }
+  if(state.searchQuery){
+    tags.push({type:'search', label:`Search: "${state.searchQuery}"`});
+  }
+
+  if(tags.length === 0){
+    wrap.classList.remove('show');
+    return;
+  }
+  wrap.classList.add('show');
+  tagsEl.innerHTML = tags.map(t =>
+    `<span class="tag">${escapeHtml(t.label)} <button data-remove="${t.type}">✕</button></span>`
+  ).join('') + `<span class="tag reset-all" id="resetAllBtn">Reset All ✕</span>`;
+
+  tagsEl.querySelectorAll('button[data-remove]').forEach(btn => {
+    btn.addEventListener('click', () => removeFilter(btn.dataset.remove));
+  });
+  document.getElementById('resetAllBtn').addEventListener('click', resetAll);
+}
+
+function removeFilter(type){
+  if(type === 'agent') selectAgent('all');
+  else if(type === 'location'){
+    state.hotMode = false;
+    state.selectedLocation = null;
+    document.getElementById('hotModeBtn').classList.remove('is-active');
+    applyFilters();
+  }
+  else if(type === 'date') selectDate('All Time');
+  else if(type === 'month') selectMonth('all');
+  else if(type === 'stage'){
+    state.selectedStages = [];
+    renderStagePills();
+    applyFilters();
+  }
+  else if(type === 'search'){
+    state.searchQuery = '';
+    document.getElementById('searchInput').value = '';
+    applyFilters();
+  }
+  else if(type === 'enroll'){
+    state.selectedEnroll = 'all';
+    applyFilters();
+  }
+  else if(type === 'international'){
+    state.internationalOnly = false;
+    applyFilters();
+  }
+}
+
+function resetAll(){
+  state.selectedAgent = 'all';
+  state.selectedDate = 'All Time';
+  state.selectedMonth = 'all';
+  state.customDateFrom = null;
+  state.customDateTo = null;
+  state.selectedLocation = null;
+  state.selectedStages = [];
+  state.hotMode = false;
+  state.searchQuery = '';
+  state.currentPage = 1;
+  state.selectedEnroll = 'all';
+  state.internationalOnly = false;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('dateFrom').value = '';
+  document.getElementById('dateTo').value = '';
+  document.getElementById('hotModeBtn').classList.remove('is-active');
+  document.querySelectorAll('#agentPills .pill').forEach(p => p.classList.toggle('active', p.dataset.agent === 'all'));
+  document.querySelectorAll('#datePills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.date === 'All Time');
+    p.textContent = p.dataset.date === 'All Time' ? 'All Time ✓' : p.dataset.date;
+  });
+  document.querySelectorAll('#monthPills .pill').forEach(p => p.classList.toggle('active', p.dataset.month === 'all'));
+  renderStagePills();
+  applyFilters();
+}
+
+/* ============================================================
+   SORTING
+============================================================ */
+function buildTableHead(){
+  const row = document.getElementById('tableHeadRow');
+  row.innerHTML = '';
+  TABLE_COLUMNS.forEach(col => {
+    const th = document.createElement('th');
+    th.className = col.cls;
+    th.textContent = col.label;
+    if(col.sortable){
+      th.addEventListener('click', () => {
+        if(state.sortColumn === col.key){
+          state.sortDirection = state.sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.sortColumn = col.key;
+          state.sortDirection = 'asc';
+        }
+        sortAndRender();
+      });
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow';
+      arrow.dataset.col = col.key;
+      th.appendChild(arrow);
+    }
+    row.appendChild(th);
+  });
+  updateSortArrows();
+}
+
+function updateSortArrows(){
+  document.querySelectorAll('#tableHeadRow .arrow').forEach(a => {
+    if(a.dataset.col === state.sortColumn){
+      a.textContent = state.sortDirection === 'asc' ? '▲' : '▼';
+    } else {
+      a.textContent = '';
+    }
+  });
+}
+
+function sortValue(lead, key){
+  if(key === '__priority') return lead.__locClass;
+  if(key === '__regdate') return lead.__regDateObj ? lead.__regDateObj.getTime() : -Infinity;
+  if(key === '__enroll') return lead.__enrollStatus;
+  return (lead[key] || '').toString().toLowerCase();
+}
+
+function sortAndRender(){
+  let rows = state.filtered.slice();
+  if(state.sortColumn){
+    rows.sort((a,b) => {
+      const va = sortValue(a, state.sortColumn);
+      const vb = sortValue(b, state.sortColumn);
+      if(va < vb) return state.sortDirection === 'asc' ? -1 : 1;
+      if(va > vb) return state.sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+  }
+  state.sortedFiltered = rows;
+  updateSortArrows();
+  renderTable();
+}
+
+/* ============================================================
+   TABLE RENDER + PAGINATION
+============================================================ */
+function renderTable(){
+  const rows = state.sortedFiltered || [];
+  const totalRows = rows.length;
+  const totalPages = Math.max(1, Math.ceil(totalRows / state.rowsPerPage));
+  if(state.currentPage > totalPages) state.currentPage = totalPages;
+
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+
+  if(totalRows === 0){
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = TABLE_COLUMNS.length;
+    td.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🔍</div>
+        <div>No leads match the selected filters. Try resetting a filter.</div>
+        <button class="reset-link" id="emptyResetBtn">Reset All Filters</button>
+      </div>`;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+    document.getElementById('rowCountLabel').textContent = `Showing 0–0 of 0 leads`;
+    document.getElementById('pageIndicator').textContent = `Page 1 of 1`;
+    document.getElementById('prevPageBtn').disabled = true;
+    document.getElementById('nextPageBtn').disabled = true;
+    return;
+  }
+
+  const start = (state.currentPage - 1) * state.rowsPerPage;
+  const end = Math.min(start + state.rowsPerPage, totalRows);
+  const pageRows = rows.slice(start, end);
+
+  const frag = document.createDocumentFragment();
+
+  pageRows.forEach((lead, i) => {
+    const meta = PRIORITY_META[lead.__locClass];
+    const stageMeta = STAGE_COLORS[lead.__stageClean] || {bg:'var(--stage-untouched-bg)', text:'var(--stage-untouched-text)'};
+    const tr = document.createElement('tr');
+    tr.className = meta.row;
+    tr.dataset.idx = start + i;
+
+    const email = lead['Registered Email'];
+    const emailDisplay = (!email || email === 'Na') ? '—' : email;
+    const subStage = lead['Lead Sub Stage'];
+    const subStageDisplay = (!subStage || subStage === 'Na') ? '—' : subStage;
+    const subStageTrunc = subStageDisplay.length > 25 ? subStageDisplay.slice(0,25) + '…' : subStageDisplay;
+    const finalCity = (lead['Final City'] === 'No City' || !lead['Final City']) ? '—' : lead['Final City'];
+    const finalState = (lead['Final State'] === 'No State' || !lead['Final State']) ? '—' : lead['Final State'];
+
+    const cells = [
+      `<td>${start + i + 1}</td>`,
+      `<td>${escapeHtml(lead['Registered Name'] || '—')}</td>`,
+      `<td class="col-email"><div class="email-cell"><span class="email-text" title="${escapeHtml(emailDisplay)}">${escapeHtml(emailDisplay)}</span>${emailDisplay !== '—' ? `<button class="copy-btn" data-email="${escapeHtml(emailDisplay)}">📋</button>` : ''}</div></td>`,
+      `<td>${escapeHtml(lead.__ownerClean)}</td>`,
+      `<td><span class="stage-badge" style="background:${stageMeta.bg};color:${stageMeta.text}">${escapeHtml(lead.__stageClean)}</span></td>`,
+      `<td class="col-substage" title="${escapeHtml(subStageDisplay)}">${escapeHtml(subStageTrunc)}</td>`,
+      `<td class="col-enroll"><span class="enroll-badge ${lead.__enrollStatus === 'Yes' ? 'yes' : 'na'}">${lead.__enrollStatus === 'Yes' ? '✅ Yes' : '— Not Defined'}</span>${lead.__isInternational ? ' <span class="intl-badge">🌐 Intl</span>' : ''}</td>`,
+      `<td>${escapeHtml(finalCity)}</td>`,
+      `<td>${escapeHtml(finalState)}</td>`,
+      `<td class="col-regdate">${lead.__regDateObj ? formatDateDisplay(lead.__regDateObj) : '—'}</td>`,
+      `<td><span class="priority-badge ${meta.cls}">${meta.emoji} ${meta.label}</span></td>`
+    ];
+    tr.innerHTML = cells.join('');
+    tr.addEventListener('click', (e) => {
+      if(e.target.closest('.copy-btn')) return;
+      toggleMobileDetail(tr, lead);
+    });
+    frag.appendChild(tr);
+  });
+
+  tbody.appendChild(frag);
+
+  tbody.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const email = btn.dataset.email;
+      const doFallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = email; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); }catch(err){}
+        document.body.removeChild(ta);
+      };
+      const markCopied = () => {
+        const original = btn.textContent;
+        btn.textContent = '✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1500);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(markCopied).catch(() => { doFallback(); markCopied(); });
+      } else {
+        doFallback(); markCopied();
+      }
+    });
+  });
+
+  document.getElementById('rowCountLabel').textContent =
+    `Showing ${start+1}–${end} of ${totalRows.toLocaleString()} leads`;
+  document.getElementById('pageIndicator').textContent = `Page ${state.currentPage} of ${totalPages}`;
+  document.getElementById('prevPageBtn').disabled = state.currentPage <= 1;
+  document.getElementById('nextPageBtn').disabled = state.currentPage >= totalPages;
+}
+
+function toggleMobileDetail(tr, lead){
+  if(window.innerWidth >= 768) return;
+  const existing = tr.nextElementSibling;
+  if(existing && existing.classList.contains('mobile-detail')){
+    existing.remove();
+    return;
+  }
+  document.querySelectorAll('.mobile-detail').forEach(e => e.remove());
+  const detail = document.createElement('tr');
+  detail.className = 'mobile-detail show';
+  const td = document.createElement('td');
+  td.colSpan = TABLE_COLUMNS.length;
+  const email = lead['Registered Email'];
+  const emailDisplay = (!email || email === 'Na') ? '—' : email;
+  const subStage = lead['Lead Sub Stage'];
+  const subStageDisplay = (!subStage || subStage === 'Na') ? '—' : subStage;
+  td.innerHTML = `
+    <div><b>Email:</b> ${escapeHtml(emailDisplay)}</div>
+    <div><b>Owner:</b> ${escapeHtml(lead.__ownerClean)}</div>
+    <div><b>Sub Stage:</b> ${escapeHtml(subStageDisplay)}</div>
+    <div><b>Reg. Date:</b> ${lead.__regDateObj ? formatDateDisplay(lead.__regDateObj) : '—'}</div>
+  `;
+  detail.appendChild(td);
+  tr.after(detail);
+}
+
+document.getElementById('prevPageBtn').addEventListener('click', () => {
+  if(state.currentPage > 1){ state.currentPage--; renderTable(); }
+});
+document.getElementById('nextPageBtn').addEventListener('click', () => {
+  state.currentPage++; renderTable();
+});
+document.getElementById('rowsPerPageSelect').addEventListener('change', e => {
+  state.rowsPerPage = parseInt(e.target.value, 10);
+  state.currentPage = 1;
+  renderTable();
+});
+
+
+/* ============================================================
+   REFRESH BUTTONS
+============================================================ */
+function spinRefreshIcon(btn){
+  const svg = btn.querySelector('svg');
+  if(svg) svg.classList.add('spin');
+  return () => { if(svg) svg.classList.remove('spin'); };
+}
+
+document.getElementById('refreshBtn').addEventListener('click', async () => {
+  const stop = spinRefreshIcon(document.getElementById('refreshBtn'));
+  await fetchFromGoogleSheet(true);
+  stop();
+});
+document.getElementById('sidebarRefreshBtn').addEventListener('click', async () => {
+  const stop = spinRefreshIcon(document.getElementById('sidebarRefreshBtn'));
+  await fetchFromGoogleSheet(true);
+  stop();
+});
+document.getElementById('retryBtn').addEventListener('click', () => fetchFromGoogleSheet(false));
+
+/* ============================================================
+   MOBILE SIDEBAR TOGGLE
+============================================================ */
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarBackdrop').classList.add('show');
+});
+function closeMobileSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarBackdrop').classList.remove('show');
+}
+document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') closeMobileSidebar();
+});
+document.querySelectorAll('.sidebar-nav-item').forEach(item => {
+  item.addEventListener('click', closeMobileSidebar);
+});
+
+/* ============================================================
+   UTIL
+============================================================ */
+function escapeHtml(str){
+  if(str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+buildDatePills();
+fetchFromGoogleSheet(false);
+
+// Pause auto-refresh while the tab is hidden, resume on return, to avoid
+// wasted requests and to refresh immediately when the agent comes back.
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible' && state.lastSyncAt){
+    const elapsed = Date.now() - state.lastSyncAt.getTime();
+    if(elapsed > AUTO_REFRESH_MS) fetchFromGoogleSheet(true);
+  }
+});
+
+
+
+/* === HOT STAGE LEAD AGEING FEATURE (Requested July 2026) ===
+Logic:
+1. Create new Analysis tab: "HOT Stage Lead Ageing".
+2. Filter leads where Lead Stage == "Hot".
+3. Ageing Days = Today - Last User Activity Date.
+4. If Last User Activity Date is blank, invalid or '#N/A', show 'No Conversation Done'.
+5. Sort descending by Ageing Days.
+6. Display Lead Name, Owner, Stage, Last User Activity Date, Ageing Days, Priority.
+*/
+
+</script>
+</body>
+</html>
