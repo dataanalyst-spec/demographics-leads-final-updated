@@ -753,6 +753,70 @@ tbody tr.row-orange{border-left-color:var(--orange);}
 tbody tr.row-amber{border-left-color:var(--amber);}
 tbody tr.row-slate{}
 
+.hotage-info-card{padding:16px 20px;}
+.hotage-info-text{
+  font-size:var(--fs-sm);
+  color:var(--ink-soft);
+  line-height:1.7;
+  background:var(--surface-tint);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  padding:12px 14px;
+  margin-top:4px;
+}
+.hotage-info-text b{color:var(--ink);}
+.hotage-info-text code{
+  background:var(--accent-soft);
+  color:var(--accent-hover);
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:var(--fs-xs);
+}
+
+.contact-hidden{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  color:var(--ink-faint);
+}
+.contact-hidden svg{opacity:0.55;}
+.contact-hidden span{font-size:var(--fs-2xs);font-weight:600;letter-spacing:0.02em;text-transform:uppercase;}
+
+.age-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-weight:800;
+  font-size:var(--fs-sm);
+  padding:3px 9px;
+  border-radius:var(--r-pill);
+}
+.age-badge.age-fresh{background:var(--green-soft);color:var(--green);}
+.age-badge.age-mid{background:var(--amber-soft);color:var(--amber);}
+.age-badge.age-warm{background:var(--orange-soft);color:var(--orange);}
+.age-badge.age-critical{background:var(--red-soft);color:var(--red);}
+.age-badge.age-na{background:var(--slate-soft);color:var(--slate);}
+
+.action-badge{
+  display:inline-block;
+  font-size:var(--fs-2xs);
+  font-weight:700;
+  letter-spacing:0.01em;
+  padding:5px 10px;
+  border-radius:var(--r-sm);
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.action-badge.act-critical{background:var(--red-soft);color:var(--red);border-color:#fbd5d2;}
+.action-badge.act-warm{background:var(--orange-soft);color:var(--orange);border-color:#fbdcc0;}
+.action-badge.act-mid{background:var(--amber-soft);color:var(--amber);border-color:#f5e4ad;}
+.action-badge.act-fresh{background:var(--green-soft);color:var(--green);border-color:#bbf0cf;}
+.action-badge.act-na{background:var(--slate-soft);color:var(--slate);border-color:#d9dce3;}
+
+.statecity-cell{line-height:1.4;}
+.statecity-cell .sc-missing{color:var(--ink-faint);font-style:italic;}
+
 .priority-badge{
   font-size:var(--fs-2xs);
   font-weight:700;
@@ -849,6 +913,61 @@ tbody tr.row-slate{}
   font-weight:600;
 }
 
+/* ---------- MANUAL FILTER / SORT FORM CONTROLS ---------- */
+.filter-form-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  gap:14px;
+}
+.filter-form-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:170px;
+}
+.filter-form-group label{
+  font-size:var(--fs-xs);
+  font-weight:600;
+  color:var(--ink-muted);
+  letter-spacing:0.02em;
+}
+.filter-form-group select,
+.filter-form-group input[type="date"]{
+  background:var(--surface-tint);
+  border:1px solid var(--border);
+  color:var(--ink);
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:var(--fs-sm);
+  font-weight:500;
+  min-width:170px;
+}
+.filter-form-group select:focus,
+.filter-form-group input[type="date"]:focus{
+  outline:none;
+  border-color:var(--accent);
+  background:#fff;
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.filter-form-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+}
+.filter-form-actions .page-btn.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+.filter-form-actions .page-btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);}
+@media (max-width:720px){
+  .filter-form-row{flex-direction:column;align-items:stretch;}
+  .filter-form-group, .filter-form-group select, .filter-form-group input[type="date"]{min-width:0;width:100%;}
+  .filter-form-actions{margin-left:0;width:100%;justify-content:flex-end;}
+}
+
 .empty-state{
   text-align:center;
   padding:70px 20px;
@@ -937,9 +1056,14 @@ tbody tr.row-slate{}
 
     <div class="sidebar-section-label">Workspace</div>
     <nav class="sidebar-nav">
-      <div class="sidebar-nav-item active">
+      <div class="sidebar-nav-item active" id="navMainDashboard">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
         Lead Dashboard
+      </div>
+      <div class="sidebar-nav-item" id="navHotAgeing">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 17a2.5 2.5 0 0 0 2.5-2.5c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7.5 7.5 0 1 1-15 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        Hot Stage Ageing
+        <span class="sidebar-nav-badge" id="sidebarHotAgeCount">—</span>
       </div>
       <div class="sidebar-nav-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -984,8 +1108,8 @@ tbody tr.row-slate{}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="topbar-title">
-          <h1>Lead Dashboard</h1>
-          <p><b id="totalCount">0</b> leads · synced from Google Sheets</p>
+          <h1 id="topbarTitleText">Lead Dashboard</h1>
+          <p id="topbarSubtitle"><b id="totalCount">0</b> <span id="topbarSubtitleLabel">leads · synced from Google Sheets</span></p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -1199,6 +1323,47 @@ tbody tr.row-slate{}
           </div>
         </div>
 
+        <!-- Manual Filter & Sort -->
+        <div class="card" id="manualFilterSortCard">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+              Manual Filter &amp; Sort
+            </div>
+            <div class="card-meta">Pick an owner, stage, and sort order for the lead table below</div>
+          </div>
+          <div class="filter-form-row">
+            <div class="filter-form-group">
+              <label for="manualOwnerSelect">Lead Owner</label>
+              <select id="manualOwnerSelect">
+                <option value="all">All Owners</option>
+              </select>
+            </div>
+            <div class="filter-form-group">
+              <label for="manualStageSelect">Lead Stage</label>
+              <select id="manualStageSelect">
+                <option value="all">All Stages</option>
+              </select>
+            </div>
+            <div class="filter-form-group">
+              <label for="manualSortField">Sort By</label>
+              <select id="manualSortField">
+                <option value="">— Column —</option>
+              </select>
+            </div>
+            <div class="filter-form-group">
+              <label for="manualSortDir">Order</label>
+              <select id="manualSortDir">
+                <option value="asc">Ascending (A→Z / Oldest first)</option>
+                <option value="desc">Descending (Z→A / Newest first)</option>
+              </select>
+            </div>
+            <div class="filter-form-actions">
+              <button class="page-btn" id="manualClearFiltersBtn">Clear All Filters</button>
+            </div>
+          </div>
+        </div>
+
           <div class="table-toolbar">
             <div class="search-box">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1226,6 +1391,162 @@ tbody tr.row-slate{}
               <button class="page-btn" id="prevPageBtn">← Prev</button>
               <span id="pageIndicator">Page 1</span>
               <button class="page-btn" id="nextPageBtn">Next →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="hotAgeingBody" style="display:none;">
+
+        <div class="card hotage-info-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 17a2.5 2.5 0 0 0 2.5-2.5c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7.5 7.5 0 1 1-15 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              Hot Stage Leads — Ageing Analysis
+            </div>
+            <div class="card-meta">How long each lead has sat in the "Hot Lead" stage without fresh engagement</div>
+          </div>
+          <div class="hotage-info-text">
+            Ageing is calculated as <b>today − Last User Activity Date</b> for every lead currently on the
+            <b>Hot Lead</b> stage. If a lead's <b>Last User Activity Date</b> is blank, <code>NA</code> or
+            <code>#N/A</code> in the sheet, it means the lead has never had a logged conversion / follow-up activity —
+            these are flagged as <b>No Activity Logged</b> and treated as the most urgent, since they've had zero
+            engagement while sitting in a hot stage.
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card k-total active" data-agefilter="all">
+            <div class="kpi-icon">🔥</div>
+            <div class="kpi-label">Total Hot Leads</div>
+            <div class="kpi-number" id="hotage-kpi-total">0</div>
+            <div class="kpi-sub">Currently in Hot Lead stage</div>
+          </div>
+          <div class="kpi-card k-red" data-agefilter="14plus">
+            <div class="kpi-icon">🔴</div>
+            <div class="kpi-label">14+ Days Old</div>
+            <div class="kpi-number" id="hotage-kpi-14plus">0</div>
+            <div class="kpi-sub" id="hotage-kpi-14plus-pct">0% of hot leads</div>
+          </div>
+          <div class="kpi-card k-orange" data-agefilter="7to13">
+            <div class="kpi-icon">🟠</div>
+            <div class="kpi-label">7–13 Days Old</div>
+            <div class="kpi-number" id="hotage-kpi-7to13">0</div>
+            <div class="kpi-sub" id="hotage-kpi-7to13-pct">0% of hot leads</div>
+          </div>
+          <div class="kpi-card k-amber" data-agefilter="na">
+            <div class="kpi-icon">⚠️</div>
+            <div class="kpi-label">No Activity Logged</div>
+            <div class="kpi-number" id="hotage-kpi-na">0</div>
+            <div class="kpi-sub" id="hotage-kpi-na-pct">0% of hot leads</div>
+          </div>
+          <div class="kpi-card k-slate" data-agefilter="avg">
+            <div class="kpi-icon">📈</div>
+            <div class="kpi-label">Avg. Age (days)</div>
+            <div class="kpi-number" id="hotage-kpi-avg">0</div>
+            <div class="kpi-sub">Excludes "no activity" leads</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+              Filter by Lead Owner &amp; Activity Date
+            </div>
+            <div class="card-meta">Select an agent to see only their hot leads, and/or narrow by Last User Activity Date range</div>
+          </div>
+          <div class="filter-form-row">
+            <div class="filter-form-group">
+              <label for="hotAgeOwnerSelect">Lead Owner</label>
+              <select id="hotAgeOwnerSelect">
+                <option value="all">All Owners</option>
+              </select>
+            </div>
+            <div class="filter-form-group">
+              <label for="hotAgeDateFrom">Last Activity From</label>
+              <input type="date" id="hotAgeDateFrom">
+            </div>
+            <div class="filter-form-group">
+              <label for="hotAgeDateTo">Last Activity To</label>
+              <input type="date" id="hotAgeDateTo">
+            </div>
+            <div class="filter-form-actions">
+              <button class="page-btn" id="hotAgeClearFiltersBtn">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Filter by Ageing Bucket
+            </div>
+          </div>
+          <div class="pill-row" id="hotAgeFilterPills"></div>
+        </div>
+
+        <!-- Enroll Status Filter -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><circle cx="12" cy="12" r="10"/></svg>
+              Enroll Status
+            </div>
+            <div class="card-meta">Based on Primary Registration Campaign</div>
+          </div>
+          <div class="pill-row">
+            <button class="pill active" id="hotAgeEnrollPillAll" data-enroll="all">All <span class="pill-count" id="hotAgeEnrollCountAll">(0)</span></button>
+            <button class="pill" id="hotAgeEnrollPillYes" data-enroll="Yes" style="border-color:#86efac;">✅ Yes <span class="pill-count" id="hotAgeEnrollCountYes">(0)</span></button>
+            <button class="pill" id="hotAgeEnrollPillNa" data-enroll="Not Defined">— Not Defined <span class="pill-count" id="hotAgeEnrollCountNa">(0)</span></button>
+          </div>
+        </div>
+
+        <!-- International Leads Filter -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              International Leads
+            </div>
+            <div class="card-meta">Campaign: Int_fee_paid/na/na</div>
+          </div>
+          <div class="pill-row">
+            <button class="pill active" id="hotAgeIntlPillAll" data-intl="all">All Leads</button>
+            <button class="pill" id="hotAgeIntlPillOnly" data-intl="only" style="border-color:#93c5fd;">🌐 International Only <span class="pill-count" id="hotAgeIntlCount">(0)</span></button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="hotAgeSearchInput" placeholder="Search name, owner, city, state, sub-stage…">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr id="hotAgeHeadRow"></tr>
+              </thead>
+              <tbody id="hotAgeTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="hotAgeRowCountLabel">Showing 0–0 of 0 hot leads</span>
+            <div class="pagination">
+              <select class="rows-select" id="hotAgeRowsPerPageSelect">
+                <option value="25">25 / page</option>
+                <option value="50" selected>50 / page</option>
+                <option value="100">100 / page</option>
+              </select>
+              <button class="page-btn" id="hotAgePrevPageBtn">← Prev</button>
+              <span id="hotAgePageIndicator">Page 1</span>
+              <button class="page-btn" id="hotAgeNextPageBtn">Next →</button>
             </div>
           </div>
         </div>
@@ -1270,8 +1591,29 @@ const state = {
   hotMode: false,
   lastSyncAt: null,
   selectedEnroll: 'all',   // 'all' | 'Yes' | 'Not Defined'
-  internationalOnly: false
+  internationalOnly: false,
+  activeView: 'main'        // 'main' | 'hotAgeing'
 };
+
+// Separate state for the "Hot Stage Ageing" tab so it doesn't interfere
+// with the main dashboard's filters, sorting, or pagination.
+const hotAgeState = {
+  allHot: [],
+  filtered: [],
+  sorted: [],
+  ageFilter: 'all',        // all | 0to2 | 3to6 | 7to13 | 14plus | na
+  ownerFilter: 'all',      // 'all' or a specific Lead Owner name
+  dateFrom: null,          // Last User Activity Date range — from
+  dateTo: null,            // Last User Activity Date range — to
+  selectedEnroll: 'all',   // 'all' | 'Yes' | 'Not Defined'
+  internationalOnly: false,
+  searchQuery: '',
+  sortColumn: '__hotAgeDays',
+  sortDirection: 'desc',
+  currentPage: 1,
+  rowsPerPage: 50
+};
+state.hotAge = hotAgeState;
 
 let autoRefreshTimer = null;
 
@@ -1394,6 +1736,104 @@ const PRIORITY_META = {
 };
 
 /* ============================================================
+   HOT STAGE AGEING — column defs, tier rules & filter buckets
+   Ageing = today − "Last User Activity Date". A blank/NA/#N/A
+   activity date means the lead has never logged an activity, so
+   it is flagged as "No Activity Logged" (no conversion happened)
+   rather than being given a numeric age.
+============================================================ */
+const HOT_AGE_COLUMNS = [
+  {key:'__idx',            label:'#',              sortable:false, cls:''},
+  {key:'Registered Name',  label:'Name',            sortable:true,  cls:''},
+  {key:'__contact',        label:'Contact',         sortable:false, cls:''},
+  {key:'__ownerClean',     label:'Owner',           sortable:true,  cls:''},
+  {key:'Lead Sub Stage',   label:'Sub-Stage',       sortable:true,  cls:'col-substage'},
+  {key:'__stateCity',      label:'State / City',    sortable:false, cls:''},
+  {key:'__hotAgeDays',     label:'Age',             sortable:true,  cls:''},
+  {key:'__regdate',        label:'Registered',      sortable:true,  cls:'col-regdate'},
+  {key:'__priorityAction', label:'Priority Action', sortable:false, cls:''}
+];
+
+// Tier boundaries (in days since last logged user activity):
+//   0-2  = Fresh   | 3-6  = Watch   | 7-13 = Urgent   | 14+ = Critical
+const AGE_TIER_META = {
+  fresh:    {label:'Fresh',    cls:'age-fresh',    action:'On track — continue regular follow-up',            actionCls:'act-fresh'},
+  mid:      {label:'Watch',    cls:'age-mid',      action:'Schedule closure call within 48hrs',                actionCls:'act-mid'},
+  warm:     {label:'Urgent',   cls:'age-warm',     action:'Urgent follow-up call within 24hrs',                actionCls:'act-warm'},
+  critical: {label:'Critical', cls:'age-critical', action:'Closure call to PARENT within 24hrs',               actionCls:'act-critical'},
+  na:       {label:'N/A',      cls:'age-na',       action:'No activity logged — verify & re-engage immediately', actionCls:'act-na'}
+};
+
+const HOT_AGE_FILTERS = [
+  {key:'all',    label:'All Hot Leads'},
+  {key:'0to2',   label:'🟢 0–2 Days'},
+  {key:'3to6',   label:'🟡 3–6 Days'},
+  {key:'7to13',  label:'🟠 7–13 Days'},
+  {key:'14plus', label:'🔴 14+ Days'},
+  {key:'na',     label:'⚠️ No Activity Logged'}
+];
+
+function ageTierOf(days){
+  if(days === null || days === undefined) return 'na';
+  if(days >= 14) return 'critical';
+  if(days >= 7) return 'warm';
+  if(days >= 3) return 'mid';
+  return 'fresh';
+}
+
+// Finds the sheet's "Last User Activity Date" column regardless of exact
+// casing/spacing, so this keeps working even if the header text drifts
+// slightly in the Google Sheet.
+function resolveLastActivityColumn(sampleRow){
+  if(!sampleRow) return null;
+  const keys = Object.keys(sampleRow);
+  const normalize = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const exactCandidates = ['lastuseractivitydate', 'lastactivitydate', 'useractivitydate', 'lastuseractivity'];
+  for(const cand of exactCandidates){
+    const hit = keys.find(k => normalize(k) === cand);
+    if(hit) return hit;
+  }
+  const fuzzy = keys.find(k => /last/i.test(k) && /activ/i.test(k));
+  return fuzzy || null;
+}
+
+// Parses "Last User Activity Date" values in the same DD/MM/YYYY (or
+// DD/MM/YY) style as the registration date column, tolerating an optional
+// time suffix. Blank / "NA" / "N/A" / "#N/A" values return null, which is
+// treated downstream as "no activity ever logged".
+function parseFlexibleDate(str){
+  if(!str) return null;
+  const s = str.toString().trim();
+  if(s === '') return null;
+  const upper = s.toUpperCase().replace(/\s+/g, '');
+  if(['NA','N/A','#N/A','#N/AN/A','-','—','NULL'].includes(upper)) return null;
+  const commaIdx = s.indexOf(',');
+  const datePart = (commaIdx >= 0 ? s.slice(0, commaIdx) : s).trim();
+  const m = datePart.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if(!m) return null;
+  let day = +m[1], month = +m[2], year = +m[3];
+  if(year < 100) year += 2000;
+  if(month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const d = new Date(year, month - 1, day);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function formatDateShort(d){
+  if(!d) return '—';
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getFullYear()).slice(-2)}`;
+}
+
+// Whole-day difference between today and a given date, floored at 0
+// (a same-day or future-dated activity counts as 0 days old).
+function diffDaysFromToday(d){
+  if(!d) return null;
+  const today = dateOnly(new Date());
+  const target = dateOnly(d);
+  const diff = Math.round((today - target) / 86400000);
+  return diff < 0 ? 0 : diff;
+}
+
+/* ============================================================
    GOOGLE SHEETS LIVE FETCH
 ============================================================ */
 function setSyncStatus(mode, label, sublabel){
@@ -1462,6 +1902,10 @@ function loadFromText(text){
   const rows = parseCSV(text);
   if(rows.length === 0) throw new Error('No data rows found in the published sheet.');
 
+  // Resolve the "Last User Activity Date" column once against the actual
+  // headers coming from the sheet (case/spacing tolerant).
+  const lastActivityCol = resolveLastActivityColumn(rows[0]);
+
   rows.forEach(r => {
     r.__locClass = classifyLocation(r);
     r.__regDateObj = parseRegDate(r['User Registration Date']);
@@ -1477,6 +1921,17 @@ function loadFromText(text){
     r.__enrollStatus = ENROLL_YES_CAMPAIGNS.includes(prc) ? 'Yes' : 'Not Defined';
     // International lead classification
     r.__isInternational = prc === 'int_fee_paid/na/na';
+
+    // --- Hot Stage Ageing ---
+    // Age in the Hot stage is counted from "Last User Activity Date", not
+    // from the registration date. A blank/NA/#N/A value means the lead has
+    // never logged an activity, so it's flagged as "no conversion" (N/A)
+    // rather than assigned a numeric day count.
+    const rawLastActivity = lastActivityCol ? r[lastActivityCol] : '';
+    r.__lastActivityDateObj = parseFlexibleDate(rawLastActivity);
+    r.__hotAgeDays = diffDaysFromToday(r.__lastActivityDateObj);
+    r.__ageTierKey = ageTierOf(r.__hotAgeDays);
+    r.__isHotLead = r.__stageClean.trim().toLowerCase() === 'hot lead';
   });
 
   state.allLeads = rows;
@@ -1487,26 +1942,73 @@ function loadFromText(text){
   buildMonthPills();
   buildStagePills();
   buildTableHead();
+  buildManualSortOptions();
+  refreshHotAgeing();
   showDashboard();
   applyFilters();
+  switchView(state.activeView); // re-sync topbar/title/counts for whichever tab is active
 }
 
 function showLoading(isManualRetry){
   document.getElementById('loadingBanner').classList.add('show');
   document.getElementById('errorBanner').classList.remove('show');
-  if(!isManualRetry) document.getElementById('dashboardBody').style.display = 'none';
+  if(!isManualRetry){
+    document.getElementById('dashboardBody').style.display = 'none';
+    document.getElementById('hotAgeingBody').style.display = 'none';
+  }
 }
 function showError(msg){
   document.getElementById('loadingBanner').classList.remove('show');
   document.getElementById('errorBanner').classList.add('show');
   document.getElementById('errorMsg').textContent = msg || 'Check that the sheet is published to the web and reachable.';
-  if(state.allLeads.length === 0) document.getElementById('dashboardBody').style.display = 'none';
+  if(state.allLeads.length === 0){
+    document.getElementById('dashboardBody').style.display = 'none';
+    document.getElementById('hotAgeingBody').style.display = 'none';
+  }
 }
 function showDashboard(){
   document.getElementById('loadingBanner').classList.remove('show');
   document.getElementById('errorBanner').classList.remove('show');
-  document.getElementById('dashboardBody').style.display = 'block';
+  applyViewVisibility();
 }
+
+/* ============================================================
+   VIEW SWITCHING — Lead Dashboard <-> Hot Stage Ageing
+============================================================ */
+function applyViewVisibility(){
+  const loading = document.getElementById('loadingBanner').classList.contains('show');
+  const error = document.getElementById('errorBanner').classList.contains('show');
+  if(loading || error){
+    document.getElementById('dashboardBody').style.display = 'none';
+    document.getElementById('hotAgeingBody').style.display = 'none';
+    return;
+  }
+  const isMain = state.activeView !== 'hotAgeing';
+  document.getElementById('dashboardBody').style.display = isMain ? 'block' : 'none';
+  document.getElementById('hotAgeingBody').style.display = isMain ? 'none' : 'block';
+}
+
+function switchView(view){
+  state.activeView = view;
+  const isMain = view !== 'hotAgeing';
+  document.getElementById('navMainDashboard').classList.toggle('active', isMain);
+  document.getElementById('navHotAgeing').classList.toggle('active', !isMain);
+  document.getElementById('hotModeBtn').style.display = isMain ? '' : 'none';
+  document.getElementById('topbarTitleText').textContent = isMain ? 'Lead Dashboard' : 'Hot Stage Leads Ageing';
+  const subtitleLabel = document.getElementById('topbarSubtitleLabel');
+  const totalCountEl = document.getElementById('totalCount');
+  if(isMain){
+    subtitleLabel.textContent = 'leads · synced from Google Sheets';
+    totalCountEl.textContent = state.allLeads.length.toLocaleString();
+  } else {
+    subtitleLabel.textContent = 'leads currently in the Hot Lead stage';
+    totalCountEl.textContent = (state.hotAge.allHot ? state.hotAge.allHot.length : 0).toLocaleString();
+  }
+  applyViewVisibility();
+}
+
+document.getElementById('navMainDashboard').addEventListener('click', () => switchView('main'));
+document.getElementById('navHotAgeing').addEventListener('click', () => switchView('hotAgeing'));
 
 /* ============================================================
    AGENT PILLS
@@ -1539,6 +2041,16 @@ function buildAgentPills(){
 
   document.getElementById('agentFooterCount').textContent =
     `Showing all ${state.allLeads.length.toLocaleString()} leads · ${entries.length} agents`;
+
+  // Mirror the same owner list into the "Manual Filter & Sort" dropdown.
+  const manualSelect = document.getElementById('manualOwnerSelect');
+  if(manualSelect){
+    manualSelect.innerHTML = '<option value="all">All Owners</option>' +
+      entries.map(([name, count]) =>
+        `<option value="${escapeHtml(name)}">${escapeHtml(name)} (${count.toLocaleString()})</option>`
+      ).join('');
+    manualSelect.value = state.selectedAgent;
+  }
 }
 
 function selectAgent(name){
@@ -1547,6 +2059,8 @@ function selectAgent(name){
   document.querySelectorAll('#agentPills .pill').forEach(p => {
     p.classList.toggle('active', p.dataset.agent === name);
   });
+  const manualSelect = document.getElementById('manualOwnerSelect');
+  if(manualSelect) manualSelect.value = name;
   applyFilters();
 }
 
@@ -1646,6 +2160,34 @@ document.getElementById('clearDateBtn').addEventListener('click', () => {
 });
 
 /* ============================================================
+   MANUAL FILTER & SORT (dropdown-based controls for the sales
+   team — mirrors/ syncs with the pill filters and table headers)
+============================================================ */
+document.getElementById('manualOwnerSelect').addEventListener('change', e => {
+  selectAgent(e.target.value);
+});
+document.getElementById('manualStageSelect').addEventListener('change', e => {
+  const v = e.target.value;
+  state.selectedStages = v === 'all' ? [] : [v];
+  state.currentPage = 1;
+  renderStagePills();
+  applyFilters();
+});
+function applyManualSort(){
+  const col = document.getElementById('manualSortField').value;
+  const dir = document.getElementById('manualSortDir').value;
+  if(!col) return;
+  state.sortColumn = col;
+  state.sortDirection = dir;
+  sortAndRender();
+}
+document.getElementById('manualSortField').addEventListener('change', applyManualSort);
+document.getElementById('manualSortDir').addEventListener('change', applyManualSort);
+document.getElementById('manualClearFiltersBtn').addEventListener('click', () => {
+  resetAll();
+});
+
+/* ============================================================
    MONTH PILLS
 ============================================================ */
 function buildMonthPills(){
@@ -1732,7 +2274,7 @@ document.getElementById('hotModeBtn').addEventListener('click', () => {
 /* ============================================================
    KPI CLICK
 ============================================================ */
-document.querySelectorAll('.kpi-card').forEach(card => {
+document.querySelectorAll('#dashboardBody .kpi-card').forEach(card => {
   card.addEventListener('click', () => {
     const kpi = card.dataset.kpi;
     state.hotMode = false;
@@ -1780,6 +2322,16 @@ function buildStagePills(){
     p.addEventListener('click', () => toggleStage(stage));
     container.appendChild(p);
   });
+
+  // Mirror the same stage list into the "Manual Filter & Sort" dropdown.
+  const manualSelect = document.getElementById('manualStageSelect');
+  if(manualSelect){
+    manualSelect.innerHTML = '<option value="all">All Stages</option>' +
+      entries.map(([stage, count]) =>
+        `<option value="${escapeHtml(stage)}">${escapeHtml(stage)} (${count.toLocaleString()})</option>`
+      ).join('');
+    manualSelect.value = state.selectedStages.length === 1 ? state.selectedStages[0] : 'all';
+  }
 }
 
 function toggleStage(stage){
@@ -1793,6 +2345,8 @@ function toggleStage(stage){
 
 function renderStagePills(){
   const noneSelected = state.selectedStages.length === 0;
+  const manualSelect = document.getElementById('manualStageSelect');
+  if(manualSelect) manualSelect.value = state.selectedStages.length === 1 ? state.selectedStages[0] : 'all';
   document.querySelectorAll('#stagePills .stage-pill').forEach(p => {
     if(p.dataset.stage === '__all__'){
       p.classList.toggle('active', noneSelected);
@@ -1920,7 +2474,7 @@ function updateKPIs(){
   document.getElementById('kpi-undefined-pct').textContent = pct(counts.undefined);
   document.getElementById('kpi-pune-pct').textContent = pct(counts.pune);
 
-  document.querySelectorAll('.kpi-card').forEach(card => {
+  document.querySelectorAll('#dashboardBody .kpi-card').forEach(card => {
     const kpi = card.dataset.kpi;
     let isActive = false;
     if(kpi === 'all' && !state.selectedLocation && !state.hotMode) isActive = true;
@@ -2145,6 +2699,8 @@ function resetAll(){
   });
   document.querySelectorAll('#monthPills .pill').forEach(p => p.classList.toggle('active', p.dataset.month === 'all'));
   renderStagePills();
+  const manualOwnerSelect = document.getElementById('manualOwnerSelect');
+  if(manualOwnerSelect) manualOwnerSelect.value = 'all';
   applyFilters();
 }
 
@@ -2178,6 +2734,18 @@ function buildTableHead(){
   updateSortArrows();
 }
 
+// Populates the "Sort By" dropdown in the Manual Filter & Sort card from
+// the same sortable columns used by the table headers.
+function buildManualSortOptions(){
+  const select = document.getElementById('manualSortField');
+  if(!select) return;
+  select.innerHTML = '<option value="">— Column —</option>' +
+    TABLE_COLUMNS.filter(c => c.sortable)
+      .map(c => `<option value="${c.key}">${escapeHtml(c.label)}</option>`)
+      .join('');
+  select.value = state.sortColumn || '';
+}
+
 function updateSortArrows(){
   document.querySelectorAll('#tableHeadRow .arrow').forEach(a => {
     if(a.dataset.col === state.sortColumn){
@@ -2186,6 +2754,10 @@ function updateSortArrows(){
       a.textContent = '';
     }
   });
+  const sortField = document.getElementById('manualSortField');
+  const sortDir = document.getElementById('manualSortDir');
+  if(sortField) sortField.value = state.sortColumn || '';
+  if(sortDir) sortDir.value = state.sortDirection;
 }
 
 function sortValue(lead, key){
@@ -2398,6 +2970,419 @@ document.querySelectorAll('.sidebar-nav-item').forEach(item => {
 });
 
 /* ============================================================
+   HOT STAGE AGEING — data pipeline, filters, sort, render
+============================================================ */
+function refreshHotAgeing(){
+  state.hotAge.allHot = state.allLeads.filter(l => l.__isHotLead);
+  buildHotAgeOwnerOptions();
+  buildHotAgeFilterPills();
+  applyHotAgeFilters();
+}
+
+// Populates the "Lead Owner" dropdown in the Hot Stage Ageing tab from the
+// owners who currently have at least one Hot Lead, sorted by hot-lead count.
+function buildHotAgeOwnerOptions(){
+  const counts = {};
+  state.hotAge.allHot.forEach(l => {
+    counts[l.__ownerClean] = (counts[l.__ownerClean] || 0) + 1;
+  });
+  const entries = Object.entries(counts).sort((a,b) => b[1]-a[1]);
+
+  const select = document.getElementById('hotAgeOwnerSelect');
+  const prevValue = state.hotAge.ownerFilter;
+  select.innerHTML = '<option value="all">All Owners</option>' +
+    entries.map(([name, count]) =>
+      `<option value="${escapeHtml(name)}">${escapeHtml(name)} (${count.toLocaleString()})</option>`
+    ).join('');
+
+  // Keep the previously selected owner if they still have hot leads, else fall back to "all".
+  if(prevValue !== 'all' && counts[prevValue] === undefined){
+    state.hotAge.ownerFilter = 'all';
+  }
+  select.value = state.hotAge.ownerFilter;
+}
+
+function matchesAgeFilter(lead, key){
+  if(key === 'all') return true;
+  if(key === '0to2') return lead.__ageTierKey === 'fresh';
+  if(key === '3to6') return lead.__ageTierKey === 'mid';
+  if(key === '7to13') return lead.__ageTierKey === 'warm';
+  if(key === '14plus') return lead.__ageTierKey === 'critical';
+  if(key === 'na') return lead.__ageTierKey === 'na';
+  return true;
+}
+
+function matchesHotAgeOwner(lead){
+  if(state.hotAge.ownerFilter === 'all') return true;
+  return lead.__ownerClean === state.hotAge.ownerFilter;
+}
+
+// Date range applies to "Last User Activity Date" — the same field ageing
+// is calculated from. Leads with no logged activity are excluded once a
+// range is set, since they have no date to compare against.
+function matchesHotAgeDateRange(lead){
+  if(!state.hotAge.dateFrom && !state.hotAge.dateTo) return true;
+  const d = lead.__lastActivityDateObj;
+  if(!d) return false;
+  if(state.hotAge.dateFrom && dateOnly(d) < dateOnly(state.hotAge.dateFrom)) return false;
+  if(state.hotAge.dateTo && dateOnly(d) > dateOnly(state.hotAge.dateTo)) return false;
+  return true;
+}
+
+function matchesHotAgeEnroll(lead){
+  if(state.hotAge.selectedEnroll === 'all') return true;
+  return lead.__enrollStatus === state.hotAge.selectedEnroll;
+}
+
+function matchesHotAgeInternational(lead){
+  if(!state.hotAge.internationalOnly) return true;
+  return lead.__isInternational === true;
+}
+
+function matchesHotAgeSearch(lead, q){
+  return [
+    lead['Registered Name'], lead.__ownerClean, lead['Final City'], lead['Final State'], lead['Lead Sub Stage']
+  ].some(v => (v || '').toString().toLowerCase().includes(q));
+}
+
+// Hot leads narrowed by the currently selected owner + activity-date range +
+// enroll status + international flag, but NOT yet by the ageing bucket or
+// search box. Used as the shared base for both the bucket-pill counts and
+// the KPI strip so everything stays filter-consistent at a glance.
+function hotAgeOwnerDateBase(){
+  return state.hotAge.allHot.filter(l =>
+    matchesHotAgeOwner(l) && matchesHotAgeDateRange(l) && matchesHotAgeEnroll(l) && matchesHotAgeInternational(l)
+  );
+}
+
+// Hot leads narrowed by owner + date + ageing bucket + search, but NOT by
+// enroll status or international flag — used so the Enroll/International
+// pill counts reflect "what would this filter add" the same way the main
+// Lead Dashboard tab's Enroll/International counts behave.
+function hotAgeEnrollIntlBase(){
+  let rows = state.hotAge.allHot.filter(l =>
+    matchesHotAgeOwner(l) && matchesHotAgeDateRange(l) && matchesAgeFilter(l, state.hotAge.ageFilter)
+  );
+  const q = state.hotAge.searchQuery.trim().toLowerCase();
+  if(q) rows = rows.filter(l => matchesHotAgeSearch(l, q));
+  return rows;
+}
+
+function buildHotAgeFilterPills(){
+  const container = document.getElementById('hotAgeFilterPills');
+  container.innerHTML = '';
+  const base = hotAgeOwnerDateBase();
+  HOT_AGE_FILTERS.forEach(f => {
+    const count = base.filter(l => matchesAgeFilter(l, f.key)).length;
+    const p = document.createElement('button');
+    p.className = 'pill' + (state.hotAge.ageFilter === f.key ? ' active' : '');
+    p.dataset.agefilter = f.key;
+    p.innerHTML = `${f.label} <span class="pill-count">(${count.toLocaleString()})</span>`;
+    p.addEventListener('click', () => selectHotAgeFilter(f.key));
+    container.appendChild(p);
+  });
+}
+
+function selectHotAgeFilter(key){
+  state.hotAge.ageFilter = key;
+  document.querySelectorAll('#hotAgeFilterPills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.agefilter === key);
+  });
+  document.querySelectorAll('#hotAgeingBody .kpi-card[data-agefilter]').forEach(card => {
+    card.classList.toggle('active', card.dataset.agefilter === key);
+  });
+  applyHotAgeFilters();
+}
+
+function applyHotAgeFilters(){
+  let rows = hotAgeOwnerDateBase().filter(l => matchesAgeFilter(l, state.hotAge.ageFilter));
+
+  const q = state.hotAge.searchQuery.trim().toLowerCase();
+  if(q){
+    rows = rows.filter(l => matchesHotAgeSearch(l, q));
+  }
+
+  state.hotAge.filtered = rows;
+  state.hotAge.currentPage = 1;
+  sortAndRenderHotAge();
+  updateHotAgeKPIs();
+  updateHotAgeEnrollCounts();
+}
+
+/* ============================================================
+   HOT AGEING — ENROLL & INTERNATIONAL COUNTS + EVENTS
+============================================================ */
+function updateHotAgeEnrollCounts(){
+  const base = hotAgeEnrollIntlBase();
+  const yesCount = base.filter(l => l.__enrollStatus === 'Yes').length;
+  const naCount  = base.filter(l => l.__enrollStatus === 'Not Defined').length;
+  const intlCount = base.filter(l => l.__isInternational).length;
+
+  document.getElementById('hotAgeEnrollCountAll').textContent = `(${base.length.toLocaleString()})`;
+  document.getElementById('hotAgeEnrollCountYes').textContent = `(${yesCount.toLocaleString()})`;
+  document.getElementById('hotAgeEnrollCountNa').textContent  = `(${naCount.toLocaleString()})`;
+  document.getElementById('hotAgeIntlCount').textContent = `(${intlCount.toLocaleString()})`;
+
+  // Update enroll pill styles
+  ['all','Yes','Not Defined'].forEach(val => {
+    const id = val === 'all' ? 'hotAgeEnrollPillAll' : val === 'Yes' ? 'hotAgeEnrollPillYes' : 'hotAgeEnrollPillNa';
+    const el = document.getElementById(id);
+    if(!el) return;
+    const active = state.hotAge.selectedEnroll === val;
+    el.classList.toggle('active', active);
+    if(active){ el.style.background='var(--ink)'; el.style.color='#fff'; el.style.borderColor='var(--ink)'; }
+    else { el.style.background=''; el.style.color=''; el.style.borderColor=''; }
+  });
+
+  // International pills
+  const intlAll = document.getElementById('hotAgeIntlPillAll');
+  const intlOnly = document.getElementById('hotAgeIntlPillOnly');
+  if(!state.hotAge.internationalOnly){
+    intlAll.classList.add('active'); intlOnly.classList.remove('active');
+    intlAll.style.background='var(--ink)'; intlAll.style.color='#fff'; intlAll.style.borderColor='var(--ink)';
+    intlOnly.style.background=''; intlOnly.style.color=''; intlOnly.style.borderColor='';
+  } else {
+    intlOnly.classList.add('active'); intlAll.classList.remove('active');
+    intlOnly.style.background='#1d4ed8'; intlOnly.style.color='#fff'; intlOnly.style.borderColor='#1d4ed8';
+    intlAll.style.background=''; intlAll.style.color=''; intlAll.style.borderColor='';
+  }
+}
+
+document.getElementById('hotAgeEnrollPillAll').addEventListener('click', () => {
+  state.hotAge.selectedEnroll = 'all'; applyHotAgeFilters();
+});
+document.getElementById('hotAgeEnrollPillYes').addEventListener('click', () => {
+  state.hotAge.selectedEnroll = state.hotAge.selectedEnroll === 'Yes' ? 'all' : 'Yes'; applyHotAgeFilters();
+});
+document.getElementById('hotAgeEnrollPillNa').addEventListener('click', () => {
+  state.hotAge.selectedEnroll = state.hotAge.selectedEnroll === 'Not Defined' ? 'all' : 'Not Defined'; applyHotAgeFilters();
+});
+document.getElementById('hotAgeIntlPillAll').addEventListener('click', () => {
+  state.hotAge.internationalOnly = false; applyHotAgeFilters();
+});
+document.getElementById('hotAgeIntlPillOnly').addEventListener('click', () => {
+  state.hotAge.internationalOnly = !state.hotAge.internationalOnly; applyHotAgeFilters();
+});
+
+function pctOf(n, total){
+  return total ? Math.round((n / total) * 100) : 0;
+}
+
+function updateHotAgeKPIs(){
+  const all = hotAgeOwnerDateBase();
+  const total = all.length;
+  const count14 = all.filter(l => l.__ageTierKey === 'critical').length;
+  const count7 = all.filter(l => l.__ageTierKey === 'warm').length;
+  const countNa = all.filter(l => l.__ageTierKey === 'na').length;
+  const known = all.filter(l => l.__hotAgeDays !== null);
+  const avg = known.length ? Math.round(known.reduce((s,l) => s + l.__hotAgeDays, 0) / known.length) : 0;
+
+  document.getElementById('hotage-kpi-total').textContent = total.toLocaleString();
+  document.getElementById('hotage-kpi-14plus').textContent = count14.toLocaleString();
+  document.getElementById('hotage-kpi-14plus-pct').textContent = `${pctOf(count14, total)}% of hot leads`;
+  document.getElementById('hotage-kpi-7to13').textContent = count7.toLocaleString();
+  document.getElementById('hotage-kpi-7to13-pct').textContent = `${pctOf(count7, total)}% of hot leads`;
+  document.getElementById('hotage-kpi-na').textContent = countNa.toLocaleString();
+  document.getElementById('hotage-kpi-na-pct').textContent = `${pctOf(countNa, total)}% of hot leads`;
+  document.getElementById('hotage-kpi-avg').textContent = avg;
+  document.getElementById('sidebarHotAgeCount').textContent = state.hotAge.allHot.length.toLocaleString();
+
+  // Keep the topbar count in sync if the ageing tab is currently visible.
+  if(state.activeView === 'hotAgeing'){
+    document.getElementById('totalCount').textContent = total.toLocaleString();
+  }
+}
+
+function buildHotAgeTableHead(){
+  const row = document.getElementById('hotAgeHeadRow');
+  row.innerHTML = '';
+  HOT_AGE_COLUMNS.forEach(col => {
+    const th = document.createElement('th');
+    th.className = col.cls;
+    th.textContent = col.label;
+    if(col.sortable){
+      th.style.cursor = 'pointer';
+      th.addEventListener('click', () => {
+        if(state.hotAge.sortColumn === col.key){
+          state.hotAge.sortDirection = state.hotAge.sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.hotAge.sortColumn = col.key;
+          state.hotAge.sortDirection = col.key === '__hotAgeDays' ? 'desc' : 'asc';
+        }
+        sortAndRenderHotAge();
+      });
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow';
+      arrow.dataset.col = col.key;
+      th.appendChild(arrow);
+    }
+    row.appendChild(th);
+  });
+  updateHotAgeSortArrows();
+}
+
+function updateHotAgeSortArrows(){
+  document.querySelectorAll('#hotAgeHeadRow .arrow').forEach(a => {
+    if(a.dataset.col === state.hotAge.sortColumn){
+      a.textContent = state.hotAge.sortDirection === 'asc' ? '▲' : '▼';
+    } else {
+      a.textContent = '';
+    }
+  });
+}
+
+// NA (no activity logged) leads sort as "oldest of all" (Infinity) since
+// they represent zero engagement — the most urgent case — regardless of
+// sort direction on the Age column.
+function sortValueHotAge(lead, key){
+  if(key === '__hotAgeDays') return lead.__hotAgeDays === null ? Infinity : lead.__hotAgeDays;
+  if(key === '__regdate') return lead.__regDateObj ? lead.__regDateObj.getTime() : -Infinity;
+  if(key === '__ownerClean') return lead.__ownerClean.toLowerCase();
+  return (lead[key] || '').toString().toLowerCase();
+}
+
+function sortAndRenderHotAge(){
+  let rows = state.hotAge.filtered.slice();
+  if(state.hotAge.sortColumn){
+    rows.sort((a,b) => {
+      const va = sortValueHotAge(a, state.hotAge.sortColumn);
+      const vb = sortValueHotAge(b, state.hotAge.sortColumn);
+      if(va < vb) return state.hotAge.sortDirection === 'asc' ? -1 : 1;
+      if(va > vb) return state.hotAge.sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+  }
+  state.hotAge.sorted = rows;
+  updateHotAgeSortArrows();
+  renderHotAgeTable();
+}
+
+const HOT_AGE_ROW_CLASS = {fresh:'row-slate', mid:'row-amber', warm:'row-orange', critical:'row-red', na:'row-red'};
+
+function renderHotAgeTable(){
+  const rows = state.hotAge.sorted || [];
+  const totalRows = rows.length;
+  const totalPages = Math.max(1, Math.ceil(totalRows / state.hotAge.rowsPerPage));
+  if(state.hotAge.currentPage > totalPages) state.hotAge.currentPage = totalPages;
+
+  const tbody = document.getElementById('hotAgeTableBody');
+  tbody.innerHTML = '';
+
+  if(totalRows === 0){
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = HOT_AGE_COLUMNS.length;
+    td.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🔥</div>
+        <div>No Hot Lead stage leads match the selected filters.</div>
+      </div>`;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    document.getElementById('hotAgeRowCountLabel').textContent = 'Showing 0–0 of 0 hot leads';
+    document.getElementById('hotAgePageIndicator').textContent = 'Page 1 of 1';
+    document.getElementById('hotAgePrevPageBtn').disabled = true;
+    document.getElementById('hotAgeNextPageBtn').disabled = true;
+    return;
+  }
+
+  const start = (state.hotAge.currentPage - 1) * state.hotAge.rowsPerPage;
+  const end = Math.min(start + state.hotAge.rowsPerPage, totalRows);
+  const pageRows = rows.slice(start, end);
+
+  const frag = document.createDocumentFragment();
+  pageRows.forEach((lead, i) => {
+    const tier = lead.__ageTierKey;
+    const tierMeta = AGE_TIER_META[tier];
+    const tr = document.createElement('tr');
+    tr.className = HOT_AGE_ROW_CLASS[tier] || '';
+
+    const finalCity = (lead['Final City'] === 'No City' || !lead['Final City']) ? '' : lead['Final City'];
+    const finalState = (lead['Final State'] === 'No State' || !lead['Final State']) ? '' : lead['Final State'];
+    const stateDisp = finalState || 'State Not Available';
+    const cityDisp = finalCity || 'City Not Available';
+    const subStage = lead['Lead Sub Stage'];
+    const subStageDisplay = (!subStage || subStage === 'Na') ? '—' : subStage;
+    const ageLabel = lead.__hotAgeDays === null ? 'N/A' : `${lead.__hotAgeDays}d`;
+
+    const cells = [
+      `<td>${start + i + 1}</td>`,
+      `<td>${escapeHtml(lead['Registered Name'] || '—')}</td>`,
+      `<td><span class="contact-hidden"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Hidden</span></span></td>`,
+      `<td>${escapeHtml(lead.__ownerClean)}</td>`,
+      `<td class="col-substage" title="${escapeHtml(subStageDisplay)}">${escapeHtml(subStageDisplay)}</td>`,
+      `<td class="statecity-cell">${escapeHtml(stateDisp)} / ${escapeHtml(cityDisp)}</td>`,
+      `<td><span class="age-badge ${tierMeta.cls}">${ageLabel}</span></td>`,
+      `<td class="col-regdate">${lead.__regDateObj ? formatDateShort(lead.__regDateObj) : '—'}</td>`,
+      `<td><span class="action-badge ${tierMeta.actionCls}">${escapeHtml(tierMeta.action)}</span></td>`
+    ];
+    tr.innerHTML = cells.join('');
+    frag.appendChild(tr);
+  });
+  tbody.appendChild(frag);
+
+  document.getElementById('hotAgeRowCountLabel').textContent =
+    `Showing ${start+1}–${end} of ${totalRows.toLocaleString()} hot leads`;
+  document.getElementById('hotAgePageIndicator').textContent = `Page ${state.hotAge.currentPage} of ${totalPages}`;
+  document.getElementById('hotAgePrevPageBtn').disabled = state.hotAge.currentPage <= 1;
+  document.getElementById('hotAgeNextPageBtn').disabled = state.hotAge.currentPage >= totalPages;
+}
+
+buildHotAgeTableHead();
+
+document.getElementById('hotAgeSearchInput').addEventListener('input', e => {
+  state.hotAge.searchQuery = e.target.value;
+  applyHotAgeFilters();
+});
+document.getElementById('hotAgeOwnerSelect').addEventListener('change', e => {
+  state.hotAge.ownerFilter = e.target.value;
+  buildHotAgeFilterPills();
+  applyHotAgeFilters();
+});
+document.getElementById('hotAgeDateFrom').addEventListener('change', e => {
+  state.hotAge.dateFrom = e.target.value ? new Date(e.target.value + 'T00:00:00') : null;
+  buildHotAgeFilterPills();
+  applyHotAgeFilters();
+});
+document.getElementById('hotAgeDateTo').addEventListener('change', e => {
+  state.hotAge.dateTo = e.target.value ? new Date(e.target.value + 'T00:00:00') : null;
+  buildHotAgeFilterPills();
+  applyHotAgeFilters();
+});
+document.getElementById('hotAgeClearFiltersBtn').addEventListener('click', () => {
+  state.hotAge.ownerFilter = 'all';
+  state.hotAge.dateFrom = null;
+  state.hotAge.dateTo = null;
+  state.hotAge.selectedEnroll = 'all';
+  state.hotAge.internationalOnly = false;
+  document.getElementById('hotAgeOwnerSelect').value = 'all';
+  document.getElementById('hotAgeDateFrom').value = '';
+  document.getElementById('hotAgeDateTo').value = '';
+  buildHotAgeFilterPills();
+  applyHotAgeFilters();
+});
+document.getElementById('hotAgeRowsPerPageSelect').addEventListener('change', e => {
+  state.hotAge.rowsPerPage = parseInt(e.target.value, 10);
+  state.hotAge.currentPage = 1;
+  renderHotAgeTable();
+});
+document.getElementById('hotAgePrevPageBtn').addEventListener('click', () => {
+  if(state.hotAge.currentPage > 1){ state.hotAge.currentPage--; renderHotAgeTable(); }
+});
+document.getElementById('hotAgeNextPageBtn').addEventListener('click', () => {
+  state.hotAge.currentPage++; renderHotAgeTable();
+});
+
+// KPI cards double as quick filters (except the "Avg. Age" card, which is
+// informational only).
+document.querySelectorAll('#hotAgeingBody .kpi-card[data-agefilter]').forEach(card => {
+  const key = card.dataset.agefilter;
+  if(key === 'avg') return;
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', () => selectHotAgeFilter(key));
+});
+
+/* ============================================================
    UTIL
 ============================================================ */
 function escapeHtml(str){
@@ -2423,18 +3408,6 @@ document.addEventListener('visibilitychange', () => {
     if(elapsed > AUTO_REFRESH_MS) fetchFromGoogleSheet(true);
   }
 });
-
-
-
-/* === HOT STAGE LEAD AGEING FEATURE (Requested July 2026) ===
-Logic:
-1. Create new Analysis tab: "HOT Stage Lead Ageing".
-2. Filter leads where Lead Stage == "Hot".
-3. Ageing Days = Today - Last User Activity Date.
-4. If Last User Activity Date is blank, invalid or '#N/A', show 'No Conversation Done'.
-5. Sort descending by Ageing Days.
-6. Display Lead Name, Owner, Stage, Last User Activity Date, Ageing Days, Priority.
-*/
 
 </script>
 </body>
